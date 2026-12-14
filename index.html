@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>عيادة شبرا النملة للأسنان - النظام الطبي المتكامل</title>
+    <meta name="theme-color" content="#059669">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="شبرا النملة">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -11,8 +19,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+    <style>@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
         
         body { 
             font-family: 'Cairo', sans-serif; 
@@ -43,9 +50,9 @@
         }
 
         .doctor-cash-card {
-            background: linear-gradient(135deg, #0f172a 0%, #065f46 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
             color: white;
-            box-shadow: 0 10px 25px rgba(6, 95, 70, 0.3);
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.3);
         }
         .doctor-debt-card {
             background: linear-gradient(135deg, #4c0519 0%, #9f1239 100%);
@@ -71,7 +78,7 @@
         }
         .input-styled:focus {
             background-color: #ffffff; border-color: #10b981;
-            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
         }
 
         .nav-item {
@@ -84,7 +91,7 @@
             color: #ffffff;
             box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
         }
-        .nav-item.active i { color: #10b981 !important; }
+        .nav-item.active i { color: #059669 !important; }
         .nav-item i { width: 22px; color: #94a3b8; transition: color 0.3s; font-size: 1rem; }
 
         .badge { display: inline-flex; align-items: center; justify-content: center; padding: 0.35rem 1rem; border-radius: 9999px; font-weight: 800; font-size: 0.85rem; }
@@ -103,17 +110,35 @@
         }
         .tooth-normal { background: white; color: #64748b; }
         .tooth-decay { background: #ef4444; color: white; border-color: #dc2626; }
-        .tooth-filled { background: #10b981; color: white; border-color: #059669; }
+        .tooth-filled { background: #3b82f6; color: white; border-color: #2563eb; }
         .tooth-extracted { background: #1e293b; color: white; text-decoration: line-through; border-color: #0f172a; opacity: 0.8; }
+
+        /* مخطط الأسنان: أحمر تسوس، أزرق حشو، أسود خلع */
+        .zz-tooth-decay { color: #ef4444 !important; }
+        .zz-tooth-fill { color: #2563eb !important; }
+        .zz-tooth-out { color: #111827 !important; }
+
+        /* ألوان الخريطة الجديدة: حشو أزرق غامق، خلع أسود */
+        .tooth-filled { background: #2563eb !important; border-color: #1d4ed8 !important; }
+        .tooth-extracted { background: #111827 !important; border-color: #000000 !important; }
+
+        /* شعار العيادة، على خلفيته الأصلية من غير أي بلاطة */
+        .zz-logo {
+            background-image: url("logo.png");
+            background-image: -webkit-image-set(url("logo.webp") type("image/webp"), url("logo.png") type("image/png"));
+            background-image: image-set(url("logo.webp") type("image/webp"), url("logo.png") type("image/png"));
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+
     </style>
 </head>
 <body class="flex h-screen overflow-hidden">
 
     <div id="loginScreen" class="fixed inset-0 bg-slate-900 z-[300] flex items-center justify-center p-4 transition-opacity">
         <div class="bg-white p-10 rounded-[2rem] w-full max-w-md shadow-2xl text-center fade-in">
-            <div class="w-20 h-20 bg-emerald-50 text-emerald-600 rounded-3xl flex items-center justify-center text-4xl mx-auto mb-6 shadow-inner">
-                <i class="fa-solid fa-user-doctor"></i>
-            </div>
+            <div class="zz-logo mx-auto mb-7" style="width:240px;height:77px" role="img" aria-label="شبرا النملة - Dental Clinic"></div>
             <h2 class="text-3xl font-black text-slate-800 mb-2">تسجيل الدخول</h2>
             <p class="text-slate-500 font-bold mb-8 text-sm">عيادة شبرا النملة للأسنان</p>
             
@@ -175,14 +200,12 @@
     </div>
 
     <aside class="w-[230px] bg-white border-l border-slate-200 p-4 hidden md:flex flex-col z-10 shadow-sm relative overflow-y-auto">
-        <div class="text-center mb-8 pb-5 border-b border-slate-100">
-            <h1 class="text-2xl font-black tracking-tight flex justify-center items-center gap-1">
-                <span class="text-slate-800">شبرا</span><span class="text-emerald-600">النملة</span>
-            </h1>
-            <p class="text-[0.6rem] tracking-[0.2em] font-black text-slate-400 mt-2 uppercase">Dental Clinic</p>
+        <div class="mb-8 pb-5 border-b border-slate-100">
+            <img src="logo-mark.png" alt="شبرا النملة" width="170" height="38" class="mx-auto block" style="width:170px;height:38px">
         </div>
         
         <ul class="space-y-2 flex-1">
+            <li><button onclick="showTab('today-section', this)" class="nav-item"><i class="fa-solid fa-sun ml-2"></i> النهارده</button></li>
             <li><button onclick="showTab('add-patient', this)" class="nav-item active"><i class="fa-solid fa-notes-medical ml-2"></i> تسجيل زيارة</button></li>
             <li><button onclick="showTab('patients-list', this)" class="nav-item"><i class="fa-solid fa-users-rectangle ml-2"></i> سجل المرضى</button></li>
             <li><button onclick="showTab('appointments-section', this)" class="nav-item"><i class="fa-solid fa-calendar-days ml-2"></i> المواعيد القادمة</button></li>
@@ -191,12 +214,19 @@
             <li><button onclick="showTab('debts-section', this)" class="nav-item"><i class="fa-solid fa-hand-holding-dollar ml-2"></i> سجل الديون</button></li>
             <li><button onclick="showTab('purchases-section', this)" class="nav-item"><i class="fa-solid fa-cart-shopping ml-2"></i> المشتريات</button></li>
             <li><button onclick="showTab('shortages-section', this)" class="nav-item"><i class="fa-solid fa-clipboard-list ml-2"></i> النواقص</button></li>
+            <li><button onclick="showTab('bad-debts-section', this)" class="nav-item"><i class="fa-solid fa-hourglass-half ml-2"></i> ديون ميؤوس منها</button></li>
+            <li><button onclick="showTab('monthly-report-section', this)" class="nav-item"><i class="fa-solid fa-file-invoice ml-2"></i> تقرير الشهر</button></li>
         </ul>
         
         <div class="mt-auto pt-6 border-t border-slate-100 text-center">
-            <button onclick="exportBackup()" class="w-full bg-slate-50 text-xs font-bold text-slate-600 hover:bg-slate-100 hover:text-emerald-600 py-3 rounded-xl transition flex items-center justify-center gap-2 mb-2 shadow-sm border border-slate-100">
-                <i class="fa-solid fa-cloud-arrow-down text-emerald-500"></i> أخذ نسخة احتياطية
+            <button onclick="exportBackup()" class="w-full bg-emerald-600 text-white text-sm font-black hover:bg-emerald-700 py-3.5 rounded-xl transition flex items-center justify-center gap-2 mb-2 shadow-lg shadow-emerald-600/20">
+                <i class="fa-solid fa-cloud-arrow-down"></i> خد نسخة احتياطية
             </button>
+            <button onclick="openBackupPanel()" class="w-full bg-white text-xs font-bold text-slate-600 hover:bg-slate-50 hover:text-emerald-600 py-2.5 rounded-xl transition flex items-center justify-center gap-2 mb-3 border border-slate-200">
+                <i class="fa-solid fa-clock-rotate-left text-slate-400"></i> النسخ المحفوظة والاسترجاع
+            </button>
+            <p class="text-[10px] font-bold text-slate-500 mb-2 leading-5">آخر نسخة احتياطية:<br><span id="lastBackupText" class="text-emerald-600 font-black">لسه مفيش</span></p>
+            <p class="text-[10px] font-bold text-slate-400 mb-3 leading-5">حجم بيانات العيادة: <span id="zzDataSize" class="font-black text-slate-500">—</span></p>
             <button onclick="logoutUser()" class="w-full bg-rose-50 text-xs font-bold text-rose-500 hover:bg-rose-100 py-3 rounded-xl transition flex items-center justify-center gap-2 mb-3 border border-rose-100">
                 <i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل خروج
             </button>
@@ -208,14 +238,15 @@
         
         <div class="md:hidden flex flex-col mt-12 mb-6 p-5 rounded-[2rem] shadow-lg gap-3 bg-slate-800 text-white">
             <div class="flex justify-between items-center w-full">
-                <h1 class="text-xl font-black tracking-tight">شبرا<span class="text-emerald-400">النملة</span></h1>
+                <h1 class="text-2xl font-black tracking-tight">شبرا<span class="text-emerald-400">النملة</span></h1>
                 <div class="flex gap-2">
                     <button onclick="exportBackup()" class="text-emerald-300 hover:text-emerald-200 bg-emerald-900/50 p-2 rounded-lg"><i class="fa-solid fa-cloud-arrow-down"></i></button>
                     <button onclick="logoutUser()" class="text-rose-400 hover:text-rose-300 bg-rose-900/50 p-2 rounded-lg"><i class="fa-solid fa-power-off"></i></button>
                 </div>
             </div>
             <div class="flex flex-wrap gap-1.5 w-full justify-center mt-2" id="mobileNavMenu">
-                <button onclick="showTab('add-patient', this)" class="mobile-nav-btn flex-1 min-w-[22%] bg-emerald-600 hover:bg-emerald-500 py-2.5 rounded-xl text-[10px] font-bold transition">زيارة</button>
+<button onclick="showTab('today-section', this)" class="mobile-nav-btn flex-1 min-w-[22%] bg-slate-700 hover:bg-slate-600 py-2.5 rounded-xl text-[10px] font-bold transition">النهارده</button>
+                                <button onclick="showTab('add-patient', this)" class="mobile-nav-btn flex-1 min-w-[22%] bg-emerald-600 hover:bg-emerald-500 py-2.5 rounded-xl text-[10px] font-bold transition">زيارة</button>
                 <button onclick="showTab('patients-list', this)" class="mobile-nav-btn flex-1 min-w-[22%] bg-slate-700 hover:bg-slate-600 py-2.5 rounded-xl text-[10px] font-bold transition">المرضى</button>
                 <button onclick="showTab('appointments-section', this)" class="mobile-nav-btn flex-1 min-w-[22%] bg-slate-700 hover:bg-slate-600 py-2.5 rounded-xl text-[10px] font-bold transition">مواعيد</button>
                 <button onclick="showTab('accounts-section', this)" class="mobile-nav-btn flex-1 min-w-[22%] bg-slate-700 hover:bg-slate-600 py-2.5 rounded-xl text-[10px] font-bold transition">ملخص</button>
@@ -223,7 +254,27 @@
                 <button onclick="showTab('debts-section', this)" class="mobile-nav-btn flex-1 min-w-[22%] bg-slate-700 hover:bg-slate-600 py-2.5 rounded-xl text-[10px] font-bold transition">ديون</button>
                 <button onclick="showTab('purchases-section', this)" class="mobile-nav-btn flex-1 min-w-[22%] bg-slate-700 hover:bg-slate-600 py-2.5 rounded-xl text-[10px] font-bold transition">مشتريات</button>
                 <button onclick="showTab('shortages-section', this)" class="mobile-nav-btn flex-1 min-w-[22%] bg-slate-700 hover:bg-slate-600 py-2.5 rounded-xl text-[10px] font-bold transition">نواقص</button>
+                <button onclick="showTab('bad-debts-section', this)" class="mobile-nav-btn flex-1 min-w-[22%] bg-slate-700 hover:bg-slate-600 py-2.5 rounded-xl text-[10px] font-bold transition">ميؤوس منه</button>
+                <button onclick="showTab('monthly-report-section', this)" class="mobile-nav-btn flex-1 min-w-[22%] bg-slate-700 hover:bg-slate-600 py-2.5 rounded-xl text-[10px] font-bold transition">تقرير الشهر</button>
             </div>
+            <div class="flex justify-center items-center gap-2 mt-2">
+                <button onclick="exportBackup()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl text-[10px] font-black transition flex items-center gap-1"><i class="fa-solid fa-cloud-arrow-down"></i> نسخة احتياطية</button>
+                <button onclick="openBackupPanel()" class="bg-slate-700 hover:bg-slate-600 text-slate-100 px-3 py-2 rounded-xl text-[10px] font-black transition flex items-center gap-1"><i class="fa-solid fa-clock-rotate-left"></i> النسخ المحفوظة</button>
+            </div>
+            <p class="text-[10px] font-bold text-slate-300 mt-1 text-center">آخر نسخة احتياطية: <span id="lastBackupTextMobile">لسه مفيش</span></p>
+        </div>
+
+        <div id="today-section" class="tab-section hidden fade-in premium-card p-6 md:p-8 w-full">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4 border-b border-slate-100 pb-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-sun"></i></div>
+                    <div>
+                        <h2 class="text-3xl font-black text-slate-800">النهارده</h2>
+                        <p id="todayDateLine" class="text-slate-500 font-bold mt-1 text-sm"></p>
+                    </div>
+                </div>
+            </div>
+            <div id="todayBody"></div>
         </div>
 
         <div id="add-patient" class="tab-section active fade-in max-w-5xl mx-auto premium-card p-6 md:p-10">
@@ -300,9 +351,9 @@
                     <div class="flex justify-between items-center mb-4">
                         <label class="block text-sm font-black text-slate-800"><i class="fa-solid fa-tooth text-emerald-500 ml-2"></i>خريطة الأسنان التفاعلية</label>
                         <div class="flex gap-2 text-[10px] font-bold">
-                            <span class="flex items-center gap-1"><div class="w-3 h-3 bg-rose-500 rounded-sm"></div>تسوس</span>
-                            <span class="flex items-center gap-1"><div class="w-3 h-3 bg-emerald-500 rounded-sm"></div>حشو</span>
-                            <span class="flex items-center gap-1"><div class="w-3 h-3 bg-slate-800 rounded-sm"></div>خلع</span>
+                            <span class="flex items-center gap-1"><div class="w-3 h-3 rounded-sm" style="background:#ef4444 !important"></div>تسوس</span>
+                            <span class="flex items-center gap-1"><div class="w-3 h-3 rounded-sm" style="background:#2563eb !important"></div>حشو</span>
+                            <span class="flex items-center gap-1"><div class="w-3 h-3 rounded-sm" style="background:#111827 !important"></div>خلع</span>
                         </div>
                     </div>
                     <div class="overflow-x-auto pb-2">
@@ -320,7 +371,15 @@
                     </div>
                     <div>
                         <label class="block text-sm font-bold text-green-700 mb-2">المدفوع كاش (ج.م)</label>
-                        <input type="number" id="paidAmount" placeholder="0" oninput="calculateFormDebt()" class="input-styled !text-2xl !font-black text-green-700 border-none shadow-sm ring-1 ring-green-100 text-center">
+                        <input type="number" id="paidAmount" placeholder="0" oninput="calculateFormDebt();updateDoctorFullHint()" class="input-styled !text-2xl !font-black text-green-700 border-none shadow-sm ring-1 ring-green-100 text-center">
+                    </div>
+                    <div class="col-span-2">
+                        <label class="flex items-start gap-3 bg-white border border-emerald-200 rounded-2xl p-4 cursor-pointer hover:border-emerald-400 transition">
+                            <input type="checkbox" id="doctorFullPay" onchange="updateDoctorFullHint()" class="mt-1 w-5 h-5 accent-emerald-600 shrink-0">
+                            <span class="text-sm font-black text-slate-700">الدفعة دي كاملة ليا أنا (العيادة مسامحة في نسبتها)
+                                <span id="doctorFullHint" class="block text-[11px] font-bold text-slate-400 mt-1">المبلغ اللي في «المدفوع كاش» هيتحسب بالنسبه العاديه ٤٠٪</span>
+                            </span>
+                        </label>
                     </div>
                     <div class="col-span-2 pt-6 border-t border-slate-200 flex justify-between items-center">
                         <span class="font-bold text-slate-500">نتيجة حساب هذه الجلسة:</span>
@@ -344,7 +403,10 @@
                 <div class="flex items-center gap-4">
                     <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-users"></i></div>
                     <div>
-                        <h2 class="text-3xl font-black text-slate-800">قاعدة بيانات المرضى</h2>
+                        <div class="flex items-baseline gap-3 flex-wrap">
+                            <h2 class="text-3xl font-black text-slate-800">قاعدة بيانات المرضى</h2>
+                            <span id="patientsCount" class="text-sm font-black text-slate-400"></span>
+                        </div>
                         <p class="text-slate-500 font-bold mt-1 text-sm">استعراض وتعديل السجلات الطبية</p>
                     </div>
                 </div>
@@ -360,7 +422,8 @@
                 </div>
             </div>
             
-            <div id="patientsCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-4"></div>
+            <div id="patientsCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-4">
+                </div>
         </div>
 
         <div id="appointments-section" class="tab-section hidden fade-in max-w-5xl mx-auto w-full">
@@ -441,7 +504,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="doctor-cash-card p-8 rounded-3xl flex justify-between items-center">
                         <div>
-                            <p class="text-sm font-bold text-emerald-200 mb-1">حصة الطبيب المستحقة الآن (كاش 40%)</p>
+                            <p class="text-sm font-bold text-emerald-200 mb-1">حصة الطبيب من كاش اليوم</p>
                             <h4 class="text-5xl font-black" id="dailyDocCashShare">0 ج</h4>
                         </div>
                         <i class="fa-solid fa-sack-dollar text-6xl text-emerald-400 opacity-50"></i>
@@ -484,7 +547,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="doctor-cash-card p-8 rounded-3xl flex justify-between items-center">
                         <div>
-                            <p class="text-sm font-bold text-emerald-200 mb-1">إجمالي حصة الكاش للشهر (40%)</p>
+                            <p class="text-sm font-bold text-emerald-200 mb-1">حصة الطبيب من كاش الشهر</p>
                             <h4 class="text-5xl font-black" id="monthlyDocCashShare">0 ج</h4>
                         </div>
                         <i class="fa-solid fa-stethoscope text-6xl text-emerald-400 opacity-50"></i>
@@ -558,6 +621,7 @@
                 </div>
             </div>
 
+            <p class="text-xs font-bold text-slate-400 mb-4"><i class="fa-solid fa-circle-info ml-1"></i> الديون اللي فقدت الأمل فيها بتتنقل لتبويب «ديون ميؤوس منها» من الزرار اللي تحت كل دين، ومش بتتمسح.</p>
             <div id="accDebtCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
         </div>
 
@@ -664,7 +728,62 @@
                 <div id="shortagesListContainer" class="space-y-3"></div>
             </div>
         </div>
+
+        <div id="patient-file" class="tab-section hidden fade-in w-full">
+            <div id="patientFileBody"></div>
+        </div>
+
+        <div id="bad-debts-section" class="tab-section hidden fade-in w-full">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center text-2xl shadow-inner"><i class="fa-solid fa-hourglass-half"></i></div>
+                <div>
+                    <h2 class="text-3xl font-black text-slate-800">ديون ميؤوس منها</h2>
+                    <p class="text-slate-500 font-bold mt-1 text-sm">ناس فقدنا الأمل إنهم يدفعوا. الديون لسه مسجلة، بس مش زاحمة خانة الديون</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row justify-between md:items-center mb-8">
+                <span class="font-bold text-slate-500 text-lg mb-2 md:mb-0">إجمالي الميؤوس منه:</span>
+                <span id="badDebtsTotal" class="font-black text-4xl text-slate-700">0 ج</span>
+            </div>
+            <div id="badDebtsListContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <div id="monthly-report-section" class="tab-section hidden fade-in w-full">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl shadow-inner"><i class="fa-solid fa-file-invoice"></i></div>
+                <div>
+                    <h2 class="text-3xl font-black text-slate-800">تقرير الشهر</h2>
+                    <p class="text-slate-500 font-bold mt-1 text-sm">الإيراد وعدد المرضى وأكتر العلاجات في شهر واحد</p>
+                </div>
+            </div>
+            <div class="premium-card p-6 mb-6 flex flex-col md:flex-row items-center gap-4">
+                <label class="font-black text-slate-700">اختار الشهر:</label>
+                <input type="month" id="reportMonthInput" onchange="renderMonthlyReport()" class="input-styled max-w-xs cursor-pointer text-center">
+                <button onclick="renderMonthlyReport()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3.5 rounded-2xl font-black transition shadow-lg">اعرض التقرير</button>
+            </div>
+            <div id="monthlyReportBody"></div>
+        </div>
     </main>
+
+    <div id="backupPanelModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-[250] p-4 transition-opacity">
+        <div class="bg-white p-6 rounded-[2rem] w-full max-w-2xl shadow-2xl fade-in border border-slate-100 max-h-[85vh] flex flex-col">
+            <div class="flex justify-between items-center mb-5 pb-4 border-b border-slate-100">
+                <div>
+                    <h3 class="text-xl font-black text-slate-800"><i class="fa-solid fa-clock-rotate-left text-emerald-500 ml-2"></i>النسخ المحفوظة</h3>
+                    <p class="text-xs font-bold text-slate-500 mt-1">آخر ١٠ نسخ بتتحفظ على الجهاز ده تلقائي قبل كل حفظ</p>
+                </div>
+                <button onclick="closeBackupPanel()" class="text-slate-400 hover:text-rose-500 transition-colors w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 mb-4">
+                <p class="text-xs font-bold text-emerald-800 mb-2">استرجاع من ملف نسخة احتياطية (.json)</p>
+                <input type="file" id="backupFileInput" accept="application/json,.json" onchange="handleBackupFileImport(event)" class="hidden">
+                <label for="backupFileInput" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-2xl font-black text-sm cursor-pointer transition">
+                    <i class="fa-solid fa-folder-open"></i> اختار ملف النسخة
+                </label>
+            </div>
+            <div id="localBackupsList" class="overflow-y-auto space-y-3 pr-2 pb-2"></div>
+        </div>
+    </div>
 
     <div id="patientModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-md flex items-center justify-center z-[60] p-4 transition-opacity">
         <div class="bg-white p-8 rounded-[2rem] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl animate-[fadeIn_0.3s_ease-out]">
@@ -699,28 +818,25 @@
     </div>
 
     <script>
-        // =========================================================================
-        // ⚠️ ضع هنا إعدادات مشروع Firebase الجديد الخاص بـ "شبرا النملة" ⚠️
-        // =========================================================================
-             const firebaseConfig = {
-    apiKey: "AIzaSyApqEcEvK5fW_eDU_uIP0zK87XrSllPPAU",
-    authDomain: "shobra-clinic.firebaseapp.com",
-    projectId: "shobra-clinic",
-    storageBucket: "shobra-clinic.firebasestorage.app",
-    messagingSenderId: "974176138428",
-    appId: "1:974176138428:web:aa94695d958e2edd038cb9"
-  };
-
+        const firebaseConfig = {
+            apiKey: "AIzaSyApqEcEvK5fW_eDU_uIP0zK87XrSllPPAU",
+            authDomain: "shobra-clinic.firebaseapp.com",
+            projectId: "shobra-clinic",
+            storageBucket: "shobra-clinic.firebasestorage.app",
+            messagingSenderId: "974176138428",
+            appId: "1:974176138428:web:aa94695d958e2edd038cb9"
+        };
 
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
         
+        // تفعيل التخزين المحلي لتسريع فتح التطبيق وتجاوز بطء الإنترنت
         db.enablePersistence()
           .catch(function(err) {
               if (err.code == 'failed-precondition') {
-                  console.log("التخزين المحلي مفعل في تبويب آخر.");
+                  console.log("لا يمكن تفعيل التخزين المحلي لأن التطبيق مفتوح في أكثر من تبويب.");
               } else if (err.code == 'unimplemented') {
-                  console.log("المتصفح لا يدعم التخزين المحلي.");
+                  console.log("المتصفح الحالي لا يدعم ميزة التخزين المحلي.");
               }
           });
 
@@ -734,6 +850,205 @@
         const upperTeeth = [18,17,16,15,14,13,12,11, 21,22,23,24,25,26,27,28];
         const lowerTeeth = [48,47,46,45,44,43,42,41, 31,32,33,34,35,36,37,38];
         let currentDentalChart = {}; 
+
+        /* ====== حماية البيانات: نسخ محلية + تحديث لحظي ====== */
+        const BACKUP_STORE_KEY = 'shobra_local_backups_v1';
+        const LAST_BACKUP_KEY = 'shobra_last_backup_at_v1';
+        const MAX_LOCAL_BACKUPS = 10;
+        let lastCommittedSnapshot = null;
+        let unsubPatientsListener = null;
+        let unsubInventoryListener = null;
+        let editPatientKey = null;
+        let backupPanelOpen = false;
+
+        function currentStateSnapshot() {
+            return JSON.stringify({
+                patientsList: patients,
+                purchasesList: purchases,
+                shortagesList: shortages,
+                appointmentsList: appointments
+            });
+        }
+
+        function readLocalBackups() {
+            if (!currentUserUid) return [];
+            try {
+                const raw = localStorage.getItem(BACKUP_STORE_KEY + '_' + currentUserUid);
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) { return []; }
+        }
+
+        function writeLocalBackups(list) {
+            if (!currentUserUid) return;
+            const key = BACKUP_STORE_KEY + '_' + currentUserUid;
+            try {
+                localStorage.setItem(key, JSON.stringify(list));
+            } catch (e) {
+                try { localStorage.setItem(key, JSON.stringify(list.slice(-3))); } catch (e2) { console.warn('مش قادر أحفظ نسخة محلية', e2); }
+            }
+        }
+
+        function stashLocalBackup(reason) {
+            if (!currentUserUid) return;
+            const previous = lastCommittedSnapshot || currentStateSnapshot();
+            let parsed;
+            try { parsed = JSON.parse(previous); } catch (e) { return; }
+            const list = readLocalBackups();
+            list.push({ at: new Date().toISOString(), reason: reason || 'قبل الحفظ', data: parsed });
+            while (list.length > MAX_LOCAL_BACKUPS) list.shift();
+            writeLocalBackups(list);
+            if (backupPanelOpen) renderLocalBackupsList();
+        }
+
+        function formatBackupDate(iso) {
+            if (!iso) return 'لسه مفيش';
+            try {
+                const d = new Date(iso);
+                return d.toLocaleString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+            } catch (e) { return iso; }
+        }
+
+        function renderLastBackupLine() {
+            let iso = null;
+            try { iso = localStorage.getItem(LAST_BACKUP_KEY); } catch (e) {}
+            const txt = formatBackupDate(iso);
+            ['lastBackupText', 'lastBackupTextMobile'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = txt;
+            });
+        }
+
+        function setLastBackupTime(iso) {
+            try { localStorage.setItem(LAST_BACKUP_KEY, iso); } catch (e) {}
+            renderLastBackupLine();
+        }
+
+        function normalizePatients(list) {
+            (list || []).forEach(p => {
+                if (!p.visits) p.visits = [{ date: p.date, proc: p.proc, totalCost: p.totalCost, paidAmount: p.paidAmount }];
+                if (!p.age) p.age = "-";
+            });
+            return list;
+        }
+
+        function detachRealtimeListeners() {
+            if (unsubPatientsListener) { try { unsubPatientsListener(); } catch (e) {} unsubPatientsListener = null; }
+            if (unsubInventoryListener) { try { unsubInventoryListener(); } catch (e) {} unsubInventoryListener = null; }
+        }
+
+        function attachRealtimeListeners() {
+            if (!currentUserUid) return;
+            detachRealtimeListeners();
+            unsubPatientsListener = db.collection("shubra_clinic").doc("patients_" + currentUserUid).onSnapshot(function (snap) {
+                if (!snap.exists) return;
+                const incoming = normalizePatients(Array.isArray(snap.data().patientsList) ? snap.data().patientsList : []);
+                if (JSON.stringify(incoming) === JSON.stringify(patients)) return;
+                patients = incoming;
+                lastCommittedSnapshot = currentStateSnapshot();
+                renderTable(); renderAllAccounts();
+                if (typeof currentPatientFileIndex !== 'undefined' && currentPatientFileIndex !== null) renderPatientFile(currentPatientFileIndex, true);
+                notifyRemoteUpdate();
+            }, function (err) { console.warn('متابعة تحديثات المرضى وقعت', err); });
+
+            unsubInventoryListener = db.collection("shubra_clinic").doc("inventory_" + currentUserUid).onSnapshot(function (snap) {
+                if (!snap.exists) return;
+                const d = snap.data();
+                const nextPurchases = Array.isArray(d.purchasesList) ? d.purchasesList : [];
+                const nextShortages = Array.isArray(d.shortagesList) ? d.shortagesList : [];
+                const nextAppointments = Array.isArray(d.appointmentsList) ? d.appointmentsList : [];
+                const before = JSON.stringify([purchases, shortages, appointments]);
+                if (JSON.stringify([nextPurchases, nextShortages, nextAppointments]) === before) return;
+                purchases = nextPurchases; shortages = nextShortages; appointments = nextAppointments;
+                lastCommittedSnapshot = currentStateSnapshot();
+                renderPurchases(); renderShortages(); renderAppointments();
+                if (typeof currentPatientFileIndex !== 'undefined' && currentPatientFileIndex !== null) renderPatientFile(currentPatientFileIndex, true);
+                notifyRemoteUpdate();
+            }, function (err) { console.warn('متابعة تحديثات المخزن وقعت', err); });
+        }
+
+        function notifyRemoteUpdate() {
+            const editing = (editIndex !== null) || (currentModalIndex !== null);
+            if (editing) triggerAlert("البيانات اتحدثت من جهاز تاني. راجع اللي بتعدله قبل ما تحفظ.", "error");
+            else triggerAlert("تم تحديث البيانات من جهاز تاني");
+        }
+
+        function openBackupPanel() {
+            backupPanelOpen = true;
+            renderLocalBackupsList();
+            document.getElementById('backupPanelModal').classList.remove('hidden');
+        }
+        function closeBackupPanel() {
+            backupPanelOpen = false;
+            document.getElementById('backupPanelModal').classList.add('hidden');
+        }
+
+        function renderLocalBackupsList() {
+            const box = document.getElementById('localBackupsList');
+            if (!box) return;
+            const list = readLocalBackups();
+            if (list.length === 0) {
+                box.innerHTML = '<p class="text-center text-slate-400 font-bold py-6">لسه مفيش نسخ محلية. أول ما تحفظ أي تعديل، النسخة اللي قبله بتتحفظ هنا تلقائي.</p>';
+                return;
+            }
+            box.innerHTML = '';
+            for (let i = list.length - 1; i >= 0; i--) {
+                const item = list[i];
+                const d = item.data || {};
+                const counts = `${(d.patientsList || []).length} مريض · ${(d.purchasesList || []).length} مشتريات · ${(d.shortagesList || []).length} نواقص · ${(d.appointmentsList || []).length} موعد`;
+                box.innerHTML += `
+                    <div class="flex justify-between items-center bg-slate-50 p-4 rounded-2xl border border-slate-100 gap-3">
+                        <div>
+                            <p class="font-black text-slate-800 text-sm">${formatBackupDate(item.at)}</p>
+                            <p class="text-[11px] font-bold text-slate-500 mt-1">${item.reason || ''} — ${counts}</p>
+                        </div>
+                        <button onclick="restoreLocalBackup(${i})" class="bg-white border border-slate-200 text-emerald-600 hover:bg-emerald-50 px-4 py-2.5 rounded-xl font-black text-xs transition whitespace-nowrap">
+                            <i class="fa-solid fa-rotate-left ml-1"></i> استرجاع
+                        </button>
+                    </div>`;
+            }
+        }
+
+        function restoreLocalBackup(i) {
+            const list = readLocalBackups();
+            const item = list[i];
+            if (!item) return;
+            restoreFromBackupObject(item.data, formatBackupDate(item.at));
+        }
+
+        function handleBackupFileImport(ev) {
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (!data || (!data.patientsList && !data.purchasesList && !data.shortagesList && !data.appointmentsList)) {
+                        triggerAlert("الملف ده مش نسخة احتياطية للنظام", "error");
+                        return;
+                    }
+                    restoreFromBackupObject(data, file.name);
+                } catch (err) { triggerAlert("مش قادر أقرأ الملف ده", "error"); }
+            };
+            reader.readAsText(file);
+            ev.target.value = '';
+        }
+
+        function restoreFromBackupObject(data, label) {
+            const patientsCount = Array.isArray(data.patientsList) ? data.patientsList.length : 0;
+            showCustomConfirm(`استرجاع نسخة «${label}» فيها ${patientsCount} مريض؟ هاخد نسخة من الوضع الحالي الأول، وتقدر ترجع فيها.`, () => {
+                stashLocalBackup('قبل الاسترجاع');
+                if (Array.isArray(data.patientsList)) patients = normalizePatients(data.patientsList);
+                if (Array.isArray(data.purchasesList)) purchases = data.purchasesList;
+                if (Array.isArray(data.shortagesList)) shortages = data.shortagesList;
+                if (Array.isArray(data.appointmentsList)) appointments = data.appointmentsList;
+                lastCommittedSnapshot = currentStateSnapshot();
+                renderTable(); renderAllAccounts(); renderPurchases(); renderShortages(); renderAppointments();
+                saveAndSyncSystemData();
+                closeBackupPanel();
+                triggerAlert("تم استرجاع النسخة بنجاح");
+            });
+        }
 
         function format12Hour(timeString) {
             if (!timeString) return '';
@@ -768,8 +1083,10 @@
                 currentUserUid = user.uid;
                 document.getElementById('loginScreen').classList.add('hidden'); 
                 loadDataFromFirebase(); 
+                renderLastBackupLine();
             } else { 
                 currentUserUid = null;
+                detachRealtimeListeners();
                 patients = []; purchases = []; shortages = []; appointments = [];
                 renderTable(); renderAllAccounts(); renderPurchases(); renderShortages(); renderAppointments();
                 document.getElementById('loginScreen').classList.remove('hidden'); 
@@ -897,7 +1214,22 @@
 
         function exportBackup() {
             try {
-                const backupData = { exportDate: new Date().toISOString(), patientsList: patients, purchasesList: purchases, shortagesList: shortages, appointmentsList: appointments };
+                const backupData = {
+                    app: 'ZamZam Clinic',
+                    backupVersion: 2,
+                    exportDate: new Date().toISOString(),
+                    uid: currentUserUid || null,
+                    counts: {
+                        patients: patients.length,
+                        purchases: purchases.length,
+                        shortages: shortages.length,
+                        appointments: appointments.length
+                    },
+                    patientsList: patients,
+                    purchasesList: purchases,
+                    shortagesList: shortages,
+                    appointmentsList: appointments
+                };
                 const dataStr = JSON.stringify(backupData, null, 2);
                 const blob = new Blob([dataStr], { type: "application/json" });
                 const url = URL.createObjectURL(blob);
@@ -906,6 +1238,7 @@
                 const a = document.createElement('a');
                 a.href = url; a.download = fileName; document.body.appendChild(a);
                 a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+                setLastBackupTime(new Date().toISOString());
                 triggerAlert("تم تحميل النسخة الاحتياطية بنجاح!", "success");
             } catch (error) { triggerAlert("حدث خطأ أثناء أخذ النسخة الاحتياطية", "error"); }
         }
@@ -954,7 +1287,10 @@
             if(tabId === 'accounts-section' || tabId === 'payments-section' || tabId === 'debts-section') renderAllAccounts();
             if(tabId === 'purchases-section') renderPurchases();
             if(tabId === 'shortages-section') renderShortages();
+            if(tabId === 'bad-debts-section') renderBadDebts();
+            if(tabId === 'monthly-report-section') { const rm = document.getElementById('reportMonthInput'); if (rm && !rm.value) { const d = new Date(); rm.value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); } renderMonthlyReport(); }
             if(tabId === 'appointments-section') renderAppointments();
+            if(tabId === 'today-section') renderToday();
         }
 
         function calculateFormDebt() {
@@ -998,9 +1334,12 @@
         async function saveAndSyncSystemData() {
             if(!currentUserUid) return;
             renderTable(); renderAllAccounts();
+            // نسخة محلية من الوضع اللي قبله قبل أي حفظ
+            stashLocalBackup('قبل الحفظ');
             try {
-                await db.collection("shubra_clinic").doc("patients_" + currentUserUid).set({ patientsList: patients });
-                await db.collection("shubra_clinic").doc("inventory_" + currentUserUid).set({ purchasesList: purchases, shortagesList: shortages, appointmentsList: appointments });
+                await db.collection("shubra_clinic").doc("patients_" + currentUserUid).set({ patientsList: patients }, { merge: true });
+                await db.collection("shubra_clinic").doc("inventory_" + currentUserUid).set({ purchasesList: purchases, shortagesList: shortages, appointmentsList: appointments }, { merge: true });
+                lastCommittedSnapshot = currentStateSnapshot();
             } catch (error) { triggerAlert("حدث خطأ أثناء حفظ البيانات على السيرفر", "error"); }
         }
 
@@ -1019,6 +1358,11 @@
 
             const btn = document.getElementById('submitBtn'); btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...'; btn.disabled = true;
             const vObj = { date, proc, totalCost, paidAmount, dentalChart: {...currentDentalChart} };
+            // وسم إضافي على السجلات الجديدة بس، عشان تمييز الدفعة يبقى واضح مش معتمد على اسم الإجراء
+            if (type === 'تسديد دفعة' || (totalCost <= 0 && paidAmount > 0)) vObj.kind = 'payment';
+            // الدفعة الكاملة للطبيب: علامة على السطر نفسه، مش على الزيارة
+            const __dfp = document.getElementById('doctorFullPay');
+            if (__dfp && __dfp.checked && paidAmount > 0) vObj.doctorFull = true;
 
             if (editIndex === null) {
                 if (type === 'متابعة' || type === 'تسديد دفعة') {
@@ -1027,22 +1371,30 @@
                         if(age) patients[idx].age = age; patients[idx].proc = proc; patients[idx].totalCost += totalCost; 
                         patients[idx].paidAmount += paidAmount; patients[idx].debt = patients[idx].totalCost - patients[idx].paidAmount;
                         if (notes) patients[idx].notes += `\n[${date}]: ${notes}`;
-                        patients[idx].visits.push(vObj); triggerAlert(`تم إضافة المعاملة لـ ${name}!`);
+                        patients[idx].visits.push(vObj); triggerAlert(`تم حفظ بيانات الزيارة وإضافتها لـ ${name}!`);
                     } else {
                         patients.push({ name, age, date, type: 'مريض جديد', proc, totalCost, paidAmount, debt, notes, visits: [vObj] });
                         triggerAlert("تم تسجيل ملف جديد بنجاح!");
                     }
                 } else {
                     patients.push({ name, age, date, type, proc, totalCost, paidAmount, debt, notes, visits: [vObj] });
-                    triggerAlert("تم تسجيل المريض الجديد بنجاح!");
+                    triggerAlert("تم حفظ بيانات الزيارة وتسجيل ملف جديد!");
                 }
             } else {
+                if (editPatientKey) {
+                    const foundIdx = patients.findIndex(x => x.name === editPatientKey);
+                    if (foundIdx !== -1) editIndex = foundIdx;
+                }
+                const __oldPatientName = patients[editIndex].name;
                 patients[editIndex].name = name; 
                 patients[editIndex].age = age; 
                 patients[editIndex].notes = notes; 
+                if (__oldPatientName && __oldPatientName !== name) migratePatientPhotos(__oldPatientName, name);
                 
                 if(patients[editIndex].visits && patients[editIndex].visits.length > 0) {
                     let vIdx = editVisitIndex !== null ? editVisitIndex : patients[editIndex].visits.length - 1;
+                    // التعديل بيعدل الزيارة نفسها: المدفوع بيتعدل عليها، والتاريخ اللي هو يكتبه هو اللي بيتحفظ،
+                    // من غير أي سطر سداد تلقائي ومن غير ما التاريخ يتقفل على النهارده.
                     patients[editIndex].visits[vIdx] = vObj;
                     
                     let recalculatedTotalCost = 0;
@@ -1069,6 +1421,7 @@
                 triggerAlert("تم تعديل بيانات الزيارة بنجاح!"); 
                 editIndex = null;
                 editVisitIndex = null;
+                editPatientKey = null;
             }
             
             document.getElementById('patientForm').reset(); document.getElementById('visitDate').valueAsDate = new Date();
@@ -1076,14 +1429,17 @@
             document.getElementById('formPreviousDebt').classList.add('hidden');
             document.getElementById('totalCost').readOnly = false; document.getElementById('totalCost').classList.remove('bg-slate-100');
             currentDentalChart = {}; renderDentalChartUI();
+            if (__dfp) __dfp.checked = false;
+            updateDoctorFullHint();
             btn.innerHTML = `<i class="fa-solid fa-check"></i> حفظ بيانات الزيارة`; btn.disabled = false;
             saveAndSyncSystemData();
         }
 
+        // آخر زيارة حقيقية للمريض، مش سطر سداد: السداد مش زيارة والكارت مايعرضهوش كتاريخ زيارة
         function getLastMedicalVisitDate(patient) {
             if (!patient.visits || patient.visits.length === 0) return patient.date;
             for (let i = patient.visits.length - 1; i >= 0; i--) {
-                if (patient.visits[i].proc !== 'تسديد دفعة حساب') {
+                if (!isPaymentVisit(patient.visits[i]) && patient.visits[i].date) {
                     return patient.visits[i].date;
                 }
             }
@@ -1115,7 +1471,127 @@
             renderTable(filtered); 
         }
 
+        function renderToday() {
+            const box = document.getElementById('todayBody');
+            if (!box) return;
+            const now = new Date();
+            const todayNum = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+            const dateLine = document.getElementById('todayDateLine');
+            if (dateLine) dateLine.textContent = now.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+            const aptsToday = (appointments || []).filter(a => dateInfo(a.date).s === todayNum)
+                .sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
+
+            const visitedNames = {};
+            let visitsCount = 0, paymentsCount = 0, cash = 0, born = 0, owed = 0;
+            patients.forEach(p => {
+                (p.visits || []).forEach(v => {
+                    if (dateInfo(v.date).s !== todayNum) return;
+                    const paid = Number(v.paidAmount) || 0;
+                    cash += paid;
+                    if (isPaymentVisit(v)) { paymentsCount++; }
+                    else {
+                        visitsCount++;
+                        born += Math.max(0, (Number(v.totalCost) || 0) - paid);
+                        visitedNames[(p.name || '').trim().toLowerCase()] = true;
+                    }
+                    if (paid > 0) visitedNames[(p.name || '').trim().toLowerCase()] = true;
+                });
+                allocPatientDebts(p).forEach(r => { if (r.s === todayNum) owed += (r.born - r.paid); });
+            });
+            const peopleCount = Object.keys(visitedNames).length;
+            const hasAnything = visitsCount > 0 || paymentsCount > 0 || aptsToday.length > 0;
+            let owingPatients = 0;
+            patients.forEach(p => {
+                const mine = allocPatientDebts(p).filter(r => r.s === todayNum && (r.born - r.paid) > 0);
+                if (mine.length) owingPatients++;
+            });
+
+            const newVisitRow = `<button type="button" onclick="startNewVisitFromToday()" class="w-full flex items-center justify-between gap-3 bg-white border border-dashed border-slate-300 rounded-2xl px-5 py-4 hover:border-emerald-400 hover:bg-emerald-50/40 transition mb-6">
+                    <span class="flex items-center gap-3 text-slate-600 font-black text-sm"><i class="fa-solid fa-plus text-emerald-600"></i> تسجيل زيارة جديدة</span>
+                    <span class="text-[11px] font-bold text-slate-400">اسم المريض · الإجراء · المبلغ</span>
+                </button>`;
+
+            if (!hasAnything) {
+                box.innerHTML = newVisitRow + `<div class="text-center py-14">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-50 text-slate-300 flex items-center justify-center text-3xl mx-auto mb-4"><i class="fa-regular fa-calendar"></i></div>
+                        <p class="font-black text-slate-600">لسه مفيش حاجة اتسجلت النهارده</p>
+                        <p class="text-sm font-bold text-slate-400 mt-2">أول زيارة تفتح الشيفت، وأول موعد يتسجل هيتكتب هنا.</p>
+                    </div>`;
+                return;
+            }
+
+            const peopleSub = [visitsCount ? fmt(visitsCount) + ' زيارة' : '', paymentsCount ? fmt(paymentsCount) + ' سداد' : ''].filter(Boolean).join(' · ');
+            const cardsHtml = `<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-white border border-slate-200 rounded-3xl p-6">
+                        <p class="text-xs font-bold text-slate-500 mb-2"><i class="fa-solid fa-users ml-1"></i> مرضى النهارده</p>
+                        ${peopleCount > 0
+                            ? `<p class="font-black text-4xl text-slate-800">${fmt(peopleCount)}</p>
+                        <p class="text-[11px] font-bold text-slate-400 mt-1">${peopleSub || 'مفيش زيارات'}</p>`
+                            : `<p class="font-black text-xl text-slate-500 leading-snug">لسه محدش جه النهارده</p>
+                        <p class="text-[11px] font-bold text-slate-400 mt-2">${aptsToday.length ? 'فيه ' + fmt(aptsToday.length) + ' موعد مستني' : 'مفيش زيارات ولا مواعيد'}</p>`}
+                    </div>
+                    <div class="bg-green-50 border border-green-100 rounded-3xl p-6">
+                        <p class="text-xs font-bold text-green-700 mb-2"><i class="fa-solid fa-money-bill-wave ml-1"></i> اللي اتقبض النهارده</p>
+                        ${cash > 0
+                            ? `<p class="font-black text-4xl text-green-700">${fmt(cash)} ج</p>
+                        <p class="text-[11px] font-bold text-green-700 mt-1 opacity-70">كاش ودفعات اتقبضت النهارده</p>`
+                            : `<p class="font-black text-xl text-green-700 leading-snug">مفيش كاش اتقبض النهارده</p>
+                        <p class="text-[11px] font-bold text-green-700 mt-2 opacity-70">لسه مفيش دفعة مسجلة</p>`}
+                    </div>
+                    <div class="bg-rose-50 border border-rose-100 rounded-3xl p-6">
+                        <p class="text-xs font-bold text-rose-700 mb-2"><i class="fa-solid fa-receipt ml-1"></i> الباقي من النهارده</p>
+                        ${owed > 0
+                            ? `<p class="font-black text-4xl text-rose-600">${fmt(owed)} ج</p>
+                        <p class="text-[11px] font-bold text-rose-700 mt-1 opacity-70">${born > owed ? 'اتولد ' + fmt(born) + ' ج · اتسدد منه ' + fmt(born - owed) + ' ج' : (owingPatients > 1 ? 'على ' + fmt(owingPatients) + ' مرضى' : 'على مريض واحد') + ' من زيارات النهارده'}</p>`
+                            : `<p class="font-black text-xl text-rose-500 leading-snug">مفيش باقي على حد النهارده</p>
+                        <p class="text-[11px] font-bold text-rose-700 mt-2 opacity-70">${born > 0 ? 'كل زيارات النهارده اتسددت' : 'مفيش زيارات لسه عليها فلوس'}</p>`}
+                    </div>
+                </div>`;
+
+            const aptHtml = aptsToday.length === 0
+                ? '<p class="text-slate-400 font-bold text-center py-8">مفيش مواعيد مسجلة النهارده.</p>'
+                : aptsToday.map(a => {
+                    const nm = (a.name || '').trim().toLowerCase();
+                    const came = !!visitedNames[nm];
+                    const t = String(a.time || '');
+                    const passed = t && (t < (String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0')));
+                    const badge = came
+                        ? '<span class="badge badge-green">اتسجل</span>'
+                        : (passed ? '<span class="badge badge-rose">فات ميعاده</span>' : '<span class="badge badge-emerald">جاي</span>');
+                    return `<div class="flex justify-between items-center bg-slate-50 p-4 rounded-2xl border border-slate-100 gap-3">
+                            <div class="flex items-center gap-4 min-w-0">
+                                <div class="w-12 h-12 rounded-xl bg-white border border-slate-100 text-slate-500 flex items-center justify-center text-lg shrink-0"><i class="fa-regular fa-clock"></i></div>
+                                <div class="min-w-0">
+                                    <p class="font-black text-slate-800 text-lg truncate">${a.name || '-'}</p>
+                                    <p class="text-[11px] font-bold text-slate-400 mt-0.5">${format12Hour(t) || '-'}${a.notes ? ' · ' + a.notes : ''}</p>
+                                </div>
+                            </div>
+                            ${badge}
+                        </div>`;
+                }).join('');
+
+            box.innerHTML = cardsHtml + newVisitRow + `<div class="premium-card p-6">
+                    <h3 class="text-lg font-black text-slate-800 mb-4"><i class="fa-regular fa-calendar-check text-emerald-600 ml-2"></i>مواعيد النهارده</h3>
+                    <div class="space-y-3">${aptHtml}</div>
+                </div>`;
+        }
+
+        function startNewVisitFromToday() {
+            const navBtn = document.querySelector('.nav-item[onclick*="add-patient"]');
+            showTab('add-patient', navBtn);
+        }
+
         function renderTable(data = patients) {
+            refreshDataSizeLine();
+            if (document.getElementById('todayBody')) renderToday();
+            // عدد المرضى جانب العنوان: العدد كله، ولما يبحث بيبقى «المعروض من الإجمالي»
+            const __countEl = document.getElementById('patientsCount');
+            if (__countEl) {
+                const __total = patients.length;
+                const __shown = Array.isArray(data) ? data.length : __total;
+                __countEl.textContent = (__shown === __total) ? (fmt(__total) + ' مريض') : (fmt(__shown) + ' من ' + fmt(__total));
+            }
             const container = document.getElementById('patientsCardsContainer');
             if (!container) return;
             container.innerHTML = '';
@@ -1141,7 +1617,7 @@
                 container.innerHTML += `
                     <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative group flex flex-col h-full">
                         <div class="flex justify-between items-start mb-4 border-b border-slate-50 pb-4">
-                            <div class="flex items-center gap-3 cursor-pointer group-hover:translate-x-1 transition-transform" onclick="openModal(${i})">
+                            <div class="flex items-center gap-3 cursor-pointer group-hover:translate-x-1 transition-transform" onclick="openPatientFile(${i})">
                                 <div class="w-12 h-12 rounded-2xl bg-slate-50 text-slate-400 flex items-center justify-center text-xl group-hover:bg-emerald-50 group-hover:text-emerald-500 transition-colors">
                                     <i class="fa-solid fa-user-injured"></i>
                                 </div>
@@ -1169,13 +1645,18 @@
                             </div>
                         </div>
 
-                        <div class="flex gap-2 mt-4 pt-4 border-t border-slate-50">
-                            <button onclick="editPatient(${i})" class="flex-1 bg-white border border-slate-100 shadow-sm hover:bg-emerald-50 text-slate-500 hover:text-emerald-600 py-3 rounded-xl text-sm font-black transition-all flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-pen"></i> تعديل
+                        <div class="mt-4 pt-4 border-t border-slate-50">
+                            <button onclick="openPatientFile(${i})" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-2 mb-2">
+                                <i class="fa-solid fa-folder-open"></i> ملف المريض
                             </button>
-                            <button onclick="deletePatient(${i})" class="w-14 bg-white border border-slate-100 shadow-sm hover:bg-rose-50 text-slate-500 hover:text-rose-600 py-3 rounded-xl text-sm font-black transition-all flex items-center justify-center">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
+                            <div class="flex gap-2">
+                                <button onclick="editPatient(${i})" class="flex-1 bg-white border border-slate-100 shadow-sm hover:bg-emerald-50 text-slate-500 hover:text-emerald-600 py-3 rounded-xl text-sm font-black transition-all flex items-center justify-center gap-2" title="تعديل">
+                                    <i class="fa-solid fa-pen"></i> تعديل
+                                </button>
+                                <button onclick="deletePatient(${i})" class="w-14 bg-white border border-slate-100 shadow-sm hover:bg-rose-50 text-slate-500 hover:text-rose-600 py-3 rounded-xl text-sm font-black transition-all flex items-center justify-center">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -1274,6 +1755,7 @@
             closeSelectVisitModal();
             editIndex = pIndex;
             editVisitIndex = vIndex;
+            editPatientKey = p.name;
             
             const p = patients[pIndex];
             const v = p.visits && p.visits.length > 0 ? p.visits[vIndex] : p;
@@ -1389,15 +1871,570 @@
                 let rowHtml = '<div class="flex flex-nowrap justify-center gap-2 sm:gap-3">';
                 teethArray.forEach(t => {
                     let state = chartData[t]; let iconColor = 'text-slate-200'; let textColor = 'text-slate-400'; let extraClass = '';
-                    if(state === 'decay') { iconColor = 'text-rose-500'; textColor = 'text-rose-700'; }
-                    else if(state === 'filled') { iconColor = 'text-emerald-500'; textColor = 'text-emerald-700'; }
-                    else if(state === 'extracted') { iconColor = 'text-slate-800'; textColor = 'text-slate-800'; extraClass = 'opacity-30 line-through'; }
+                    if(state === 'decay') { iconColor = 'zz-tooth-decay'; textColor = 'zz-tooth-decay'; }
+                    else if(state === 'filled') { iconColor = 'zz-tooth-fill'; textColor = 'zz-tooth-fill'; }
+                    else if(state === 'extracted') { iconColor = 'zz-tooth-out'; textColor = 'zz-tooth-out'; extraClass = 'opacity-30 line-through'; }
                     rowHtml += `<div class="flex flex-col items-center justify-center min-w-[28px] ${extraClass}"><i class="fa-solid fa-tooth ${iconColor} text-xl sm:text-2xl drop-shadow-sm"></i><span class="text-[10px] font-black mt-1 ${textColor}">${t}</span></div>`;
                 });
                 rowHtml += '</div>'; return rowHtml;
             };
             html += buildRow(upperTeeth); html += '<div class="w-full h-[2px] bg-slate-200 rounded-full my-1 opacity-50"></div>'; html += buildRow(lowerTeeth); html += '</div></div>';
             return html;
+        }
+
+        /* ====== ملف المريض الواحد ====== */
+        let currentPatientFileIndex = null;
+        let patientFileNewestFirst = true;
+        // مقفول لحد ما يتجرب على قاعدة بياناته الحقيقية؛ الكود موجود ومتختبر على محاكي بس
+        let PHOTO_UPLOAD_ENABLED = false;
+        const PHOTO_MAX_EDGE = 1200;
+        const PHOTO_QUALITY = 0.72;
+        const PHOTO_TARGET_BYTES = 150 * 1024;
+        const PHOTO_DOC_MAX_BYTES = 700 * 1024;
+        const PHOTO_COLLECTION = 'patientPhotos';
+        const PHOTO_STATS_COLLECTION = 'clinicPhotoStats';
+        const PHOTO_BUDGET_WARN_BYTES = 300 * 1024 * 1024;
+        const PHOTO_BUDGET_STOP_BYTES = 450 * 1024 * 1024;
+        let patientPhotosCache = {};
+        let patientPhotosState = {};
+        let patientPhotosError = {};
+        let photoUsageCache = null;
+
+        function openPatientFile(i) {
+            const p = patients[i];
+            if (!p) return;
+            currentPatientFileIndex = i;
+            renderPatientFile(i);
+            showTab('patient-file', null);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToPatientsList() {
+            currentPatientFileIndex = null;
+            showTab('patients-list', document.querySelector('.nav-item[onclick*="patients-list"]'));
+            renderTable();
+        }
+
+        function patientVisitsSorted(p, newestFirst) {
+            const list = (p.visits && p.visits.length ? p.visits : []).map((v, idx) => ({ v: v, idx: idx }));
+            list.sort((a, b) => {
+                const da = a.v.date || '', db = b.v.date || '';
+                if (da === db) return newestFirst ? b.idx - a.idx : a.idx - b.idx;
+                return newestFirst ? (da < db ? 1 : -1) : (da > db ? 1 : -1);
+            });
+            return list;
+        }
+
+        function renderPatientFile(i, silent) {
+            const p = patients[i];
+            const body = document.getElementById('patientFileBody');
+            if (!body) return;
+            if (!p) { body.innerHTML = '<p class="text-center text-slate-400 font-bold py-10">الملف مش موجود.</p>'; return; }
+            currentPatientFileIndex = i;
+
+            const visitsAsc = patientVisitsSorted(p, false);
+            let running = 0;
+            const visitsChrono = visitsAsc.map(function (item) {
+                running += (Number(item.v.totalCost) || 0) - (Number(item.v.paidAmount) || 0);
+                return { item: item, balance: running };
+            });
+            const ordered = patientFileNewestFirst ? visitsChrono.slice().reverse() : visitsChrono;
+
+            const totalCost = Number(p.totalCost) || 0;
+            const totalPaid = Number(p.paidAmount) || 0;
+            const owed = Number(p.debt) || 0;
+            const visitCount = (p.visits && p.visits.length) || 0;
+            const lastVisit = getLastMedicalVisitDate(p) || p.date || '';
+            const myAppointments = (appointments || []).filter(a => (a.name || '').trim().toLowerCase() === (p.name || '').trim().toLowerCase());
+            const allergies = (p.allergies || '').trim();
+            const chronic = (p.chronic || '').trim();
+
+            const alertHtml = (allergies || chronic) ? `
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-3xl p-5 mb-6 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-500 text-white flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="flex-1">
+                        <p class="font-black text-rose-800 text-lg mb-1">تنبيه طبي مهم</p>
+                        ${allergies ? `<p class="text-sm font-bold text-rose-700">حساسية: <span class="font-black">${allergies}</span></p>` : ''}
+                        ${chronic ? `<p class="text-sm font-bold text-rose-700">أمراض مزمنة: <span class="font-black">${chronic}</span></p>` : ''}
+                    </div>
+                </div>` : '';
+
+            const visitsHtml = ordered.length === 0 ? '<p class="text-slate-400 font-bold text-center py-6">مفيش زيارات مسجلة.</p>' :
+                ordered.map(function (row) {
+                    const v = row.item.v;
+                    const idx = row.item.idx;
+                    const isPayment = isPaymentVisit(v);
+                    const bal = row.balance;
+                    const balText = bal > 0 ? `متبقي: ${fmt(bal)} ج` : (bal < 0 ? `مدفوع زيادة: ${fmt(Math.abs(bal))} ج` : 'خالص');
+                    const balClass = bal > 0 ? 'badge-rose' : (bal < 0 ? 'badge-green' : 'badge-gray');
+                    return `
+                    <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 mb-3">
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                            <div class="flex items-center gap-3">
+                                <span class="w-11 h-11 rounded-xl ${isPayment ? 'bg-green-50 text-green-600' : 'bg-emerald-50 text-emerald-600'} flex items-center justify-center text-lg">
+                                    <i class="fa-solid ${isPayment ? 'fa-hand-holding-dollar' : 'fa-tooth'}"></i>
+                                </span>
+                                <div>
+                                    <p class="font-black text-slate-800">${isPayment ? 'سداد على ديون' : (v.proc || '-')}${v.doctorFull ? ' <span class="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">كاملة للطبيب</span>' : ''}</p>
+                                    <p class="text-[11px] font-bold text-slate-400">${(v.date || '').replace(/-/g, '/')} · زيارة رقم ${idx + 1}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                ${isPayment ? '' : '<span class="badge ' + balClass + '">' + balText + '</span>'}
+                                <button onclick="editVisitFromFile(${i}, ${idx})" class="w-9 h-9 rounded-xl bg-slate-50 text-slate-500 hover:bg-emerald-50 hover:text-emerald-600 transition" title="تعديل"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deleteVisitFromFile(${i}, ${idx}, event)" class="w-9 h-9 rounded-xl bg-slate-50 text-slate-500 hover:bg-rose-50 hover:text-rose-600 transition" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                        ${isPayment ? `<div class="bg-green-50 border border-green-100 rounded-xl p-4 flex justify-between items-center"><span class="text-sm font-bold text-green-700">سداد على ديون</span><span class="font-black text-green-700 text-lg">${fmt(v.paidAmount)} ج</span></div>` : `
+                        <div class="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-3 mb-2">
+                            <div class="text-center"><p class="text-[10px] font-bold text-slate-400">التكلفة</p><p class="font-black text-slate-800 text-sm">${fmt(v.totalCost)}</p></div>
+                            <div class="text-center border-r border-l border-slate-200"><p class="text-[10px] font-bold text-slate-400">المدفوع</p><p class="font-black text-green-600 text-sm">${fmt(v.paidAmount)}</p></div>
+                            <div class="text-center"><p class="text-[10px] font-bold text-slate-400">على الزيارة</p><p class="font-black ${((Number(v.totalCost)||0)-(Number(v.paidAmount)||0)) > 0 ? 'text-rose-600' : 'text-slate-500'} text-sm">${fmt((Number(v.totalCost)||0)-(Number(v.paidAmount)||0))}</p></div>
+                        </div>`}
+                        ${isPayment ? '' : generateMiniDentalChartHTML(v.dentalChart)}
+                    </div>`;
+                }).join('');
+
+            const aptsHtml = myAppointments.length === 0 ? '<p class="text-slate-400 font-bold text-center py-4 text-sm">مفيش مواعيد مسجلة للمريض ده.</p>' :
+                myAppointments.slice().sort((a, b) => (a.date + a.time) > (b.date + b.time) ? 1 : -1).map(a => `
+                    <div class="flex justify-between items-center bg-slate-50 rounded-xl p-3 mb-2 border border-slate-100">
+                        <span class="font-black text-slate-700 text-sm"><i class="fa-regular fa-calendar ml-2 text-slate-400"></i>${(a.date || '').replace(/-/g, '/')} - ${format12Hour(a.time)}</span>
+                        ${a.notes ? `<span class="text-[11px] font-bold text-slate-500">${a.notes}</span>` : ''}
+                    </div>`).join('');
+
+            const photoControl = PHOTO_UPLOAD_ENABLED ? `
+                <label class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-2xl font-black text-sm cursor-pointer transition shadow-lg">
+                    <i class="fa-solid fa-camera"></i> ضيف صورة حالة
+                    <input type="file" accept="image/*" class="hidden" onchange="onPhotoFileChosen(this, ${i})">
+                </label>` : `
+                <div class="inline-flex items-center gap-2 bg-slate-100 text-slate-500 px-5 py-3 rounded-2xl font-black text-sm border border-slate-200">
+                    <i class="fa-solid fa-lock"></i> رفع الصور متوقف مؤقتاً
+                </div>
+                <p class="text-[11px] font-bold text-slate-400 mt-2">بنختبر تخزين الصور على قاعدة البيانات قبل ما نفتحه.</p>`;
+
+            body.innerHTML = `
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                <button onclick="backToPatientsList()" class="bg-white border border-slate-200 text-slate-600 hover:text-emerald-600 hover:border-emerald-200 px-5 py-3 rounded-2xl font-black text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-right"></i> رجوع لسجل المرضى
+                </button>
+                <div class="flex gap-2">
+                    <button onclick="editPatient(${i})" class="bg-white border border-slate-200 text-slate-600 hover:text-emerald-600 px-4 py-3 rounded-2xl font-black text-sm transition flex items-center gap-2"><i class="fa-solid fa-pen"></i> تعديل زيارة</button>
+                    <button onclick="deletePatient(${i})" class="bg-white border border-slate-200 text-rose-500 hover:bg-rose-50 px-4 py-3 rounded-2xl font-black text-sm transition flex items-center gap-2"><i class="fa-solid fa-trash"></i> حذف الملف</button>
+                </div>
+            </div>
+
+            <div class="premium-card p-6 md:p-8 mb-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-800 text-white flex items-center justify-center text-2xl"><i class="fa-solid fa-user-injured"></i></div>
+                        <div>
+                            <h2 class="text-3xl font-black text-slate-800">${p.name}</h2>
+                            <p class="text-slate-500 font-bold text-sm mt-1">${p.age ? p.age + ' سنة' : 'السن مش مسجل'} · ${p.type || 'مريض'} · آخر زيارة: ${(lastVisit || '').replace(/-/g, '/')}</p>
+                        </div>
+                    </div>
+                    <span class="badge ${owed > 0 ? 'badge-rose' : 'badge-green'} text-base px-5 py-2">${owed > 0 ? 'عليه: ' + fmt(owed) + ' ج' : (owed < 0 ? 'له: ' + fmt(Math.abs(owed)) + ' ج' : 'الحساب خالص')}</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6">
+                    <div class="bg-slate-50 rounded-2xl p-4 text-center"><p class="text-[11px] font-bold text-slate-400 mb-1">إجمالي التكلفة</p><p class="font-black text-slate-800">${fmt(totalCost)} ج</p></div>
+                    <div class="bg-green-50 rounded-2xl p-4 text-center"><p class="text-[11px] font-bold text-green-600 mb-1">المدفوع</p><p class="font-black text-green-700">${fmt(totalPaid)} ج</p></div>
+                    <div class="bg-rose-50 rounded-2xl p-4 text-center"><p class="text-[11px] font-bold text-rose-500 mb-1">المتبقي</p><p class="font-black text-rose-700">${fmt(owed > 0 ? owed : 0)} ج</p></div>
+                    <div class="bg-emerald-50 rounded-2xl p-4 text-center"><p class="text-[11px] font-bold text-emerald-500 mb-1">عدد الزيارات</p><p class="font-black text-emerald-700">${visitCount}</p></div>
+                </div>
+            </div>
+
+            ${alertHtml}
+
+            <div class="premium-card p-6 md:p-8 mb-6">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="text-lg font-black text-slate-800"><i class="fa-solid fa-notes-medical text-rose-500 ml-2"></i>الحساسية والأمراض المزمنة</h3>
+                    <button onclick="saveMedicalFlags(${i})" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl font-black text-xs transition"><i class="fa-solid fa-check ml-1"></i> حفظ</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <input type="text" id="pfAllergies" value="${allergies.replace(/"/g, '&quot;')}" placeholder="حساسية من إيه؟ (مثال: بنسلين)" class="input-styled">
+                    <input type="text" id="pfChronic" value="${chronic.replace(/"/g, '&quot;')}" placeholder="أمراض مزمنة؟ (مثال: سكر، ضغط)" class="input-styled">
+                </div>
+                <p class="text-[11px] font-bold text-slate-400 mt-2">لو مليت أي خانة، التنبيه الأحمر بيظهر أول ما تفتح الملف.</p>
+            </div>
+
+            <div class="premium-card p-6 md:p-8 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-black text-slate-800"><i class="fa-solid fa-timeline text-emerald-500 ml-2"></i>سجل الزيارات (${visitCount})</h3>
+                    <button onclick="togglePatientFileOrder()" class="bg-slate-50 border border-slate-200 text-slate-600 hover:text-emerald-600 px-4 py-2 rounded-xl font-black text-xs transition">
+                        <i class="fa-solid fa-arrow-down-wide-short ml-1"></i> ${patientFileNewestFirst ? 'الأحدث الأول' : 'الأقدم الأول'}
+                    </button>
+                </div>
+                <div class="max-h-[560px] overflow-y-auto pl-1">${visitsHtml}</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="premium-card p-6">
+                    <h3 class="text-lg font-black text-slate-800 mb-4"><i class="fa-solid fa-calendar-days text-teal-500 ml-2"></i>المواعيد</h3>
+                    ${aptsHtml}
+                </div>
+                <div class="premium-card p-6">
+                    <h3 class="text-lg font-black text-slate-800 mb-4"><i class="fa-solid fa-hand-holding-dollar text-rose-500 ml-2"></i>الفلوس المستحقة</h3>
+                    <p class="font-black text-3xl ${owed > 0 ? 'text-rose-600' : 'text-green-600'} mb-2">${fmt(owed > 0 ? owed : 0)} ج</p>
+                    <p class="text-xs font-bold text-slate-500">${owed > 0 ? 'إجمالي اللي عليه لسه ما اتدفعش' : 'مفيش مبلغ متبقي عليه'}</p>
+                    <button onclick="quickPayment(${i})" class="mt-4 w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-black text-sm transition"><i class="fa-solid fa-plus ml-1"></i> تسجيل دفعة</button>
+                </div>
+            </div>
+
+            <div class="premium-card p-6 md:p-8 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-black text-slate-800"><i class="fa-solid fa-images text-emerald-500 ml-2"></i>صور الحالة (<span id="pfPhotosCount">…</span>)</h3>
+                    ${photoControl}
+                </div>
+                <div id="pfPhotosWrap" class="mt-4"><p class="text-slate-400 font-bold text-center py-4 text-sm"><i class="fa-solid fa-circle-notch fa-spin ml-2"></i>بنجيب صور المريض...</p></div>
+                <p id="pfPhotoUsage" class="text-[11px] font-bold text-slate-400 mt-3"></p>
+            </div>
+
+            <div class="premium-card p-6 md:p-8 mb-6">
+                <h3 class="text-lg font-black text-slate-800 mb-3"><i class="fa-solid fa-file-prescription text-green-600 ml-2"></i>الروشتة والملاحظات</h3>
+                <textarea id="pfNotes" class="input-styled h-32 resize-none">${(p.notes || '').replace(/</g, '&lt;')}</textarea>
+                <button onclick="savePatientNotes(${i})" class="mt-3 bg-slate-800 hover:bg-slate-700 text-white px-6 py-3 rounded-xl font-black text-sm transition"><i class="fa-solid fa-check ml-1"></i> حفظ الملاحظات</button>
+            </div>`;
+            loadPatientPhotos(i);
+            if (!silent) window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function togglePatientFileOrder() {
+            patientFileNewestFirst = !patientFileNewestFirst;
+            if (currentPatientFileIndex !== null) renderPatientFile(currentPatientFileIndex, true);
+        }
+
+        function editVisitFromFile(patientIndex, visitIndex) {
+            loadVisitToForm(patientIndex, visitIndex);
+        }
+
+        function deleteVisitFromFile(patientIndex, visitIndex, event) {
+            deleteSpecificVisit(patientIndex, visitIndex, event);
+        }
+
+        function savePatientNotes(i) {
+            const p = patients[i];
+            if (!p) return;
+            p.notes = document.getElementById('pfNotes').value;
+            triggerAlert('تم حفظ الملاحظات');
+            saveAndSyncSystemData();
+        }
+
+        function saveMedicalFlags(i) {
+            const p = patients[i];
+            if (!p) return;
+            const a = document.getElementById('pfAllergies').value.trim();
+            const c = document.getElementById('pfChronic').value.trim();
+            if (a) p.allergies = a; else if ('allergies' in p) p.allergies = '';
+            if (c) p.chronic = c; else if ('chronic' in p) p.chronic = '';
+            triggerAlert('تم حفظ التنبيه الطبي');
+            saveAndSyncSystemData();
+            renderPatientFile(i, true);
+        }
+
+        function quickPayment(i) {
+            const p = patients[i];
+            if (!p) return;
+            loadVisitToForm(i, p.visits && p.visits.length ? p.visits.length - 1 : 0);
+            document.getElementById('visitTypeInput').value = 'تسديد دفعة';
+            handleVisitTypeChange('تسديد دفعة');
+            document.getElementById('totalCost').value = 0;
+            document.getElementById('paidAmount').value = '';
+            editIndex = null;
+            editVisitIndex = null;
+            editPatientKey = null;
+            document.getElementById('submitBtn').innerHTML = '<i class="fa-solid fa-check"></i> حفظ بيانات الزيارة';
+            triggerAlert('اكتب المبلغ اللي اتدفع في خانة «المدفوع كاش» واحفظ');
+        }
+
+        function photoKeyFor(name) {
+            const clean = String(name == null ? '' : name).replace(/\s+/g, ' ').trim().toLowerCase();
+            return clean.slice(0, 120) || 'patient';
+        }
+
+        function photoFailText(e) {
+            const code = e && e.code ? String(e.code) : '';
+            if (code === 'permission-denied') return 'مش مسموح بالوصول لصور المرضى';
+            if (code === 'resource-exhausted') return 'مساحة Firebase خلصت';
+            if (code === 'unavailable') return 'النت واقع دلوقتي';
+            return 'حصلت مشكلة في الصور';
+        }
+
+        function loadImageFromFile(file) {
+            return new Promise(function (resolve, reject) {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = function () { resolve({ img: img, revoke: function () { URL.revokeObjectURL(url); } }); };
+                img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('الملف ده مش صورة')); };
+                img.src = url;
+            });
+        }
+
+        function canvasToBlob(canvas, quality) {
+            return new Promise(function (resolve) {
+                canvas.toBlob(function (b) { resolve(b); }, 'image/jpeg', quality);
+            });
+        }
+
+        function blobToBase64(blob) {
+            return new Promise(function (resolve, reject) {
+                const fr = new FileReader();
+                fr.onload = function () {
+                    const out = String(fr.result || '');
+                    resolve(out.indexOf(',') >= 0 ? out.split(',')[1] : out);
+                };
+                fr.onerror = function () { reject(new Error('مش قادر أقرأ الصورة')); };
+                fr.readAsDataURL(blob);
+            });
+        }
+
+        async function compressImageFile(file) {
+            const loaded = await loadImageFromFile(file);
+            const img = loaded.img;
+            const qualities = [PHOTO_QUALITY, 0.64, 0.56, 0.48, 0.4];
+            const baseScale = Math.min(1, PHOTO_MAX_EDGE / Math.max(img.width, img.height));
+            let w = Math.max(1, Math.round(img.width * baseScale));
+            let h = Math.max(1, Math.round(img.height * baseScale));
+            let best = null;
+            try {
+                for (let pass = 0; pass < 3; pass++) {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w; canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+                    ctx.drawImage(img, 0, 0, w, h);
+                    for (let qi = 0; qi < qualities.length; qi++) {
+                        const blob = await canvasToBlob(canvas, qualities[qi]);
+                        if (!blob) continue;
+                        if (!best || blob.size < best.blob.size) best = { blob: blob, w: w, h: h, quality: qualities[qi] };
+                        if (blob.size <= PHOTO_TARGET_BYTES) { qi = qualities.length; pass = 9; break; }
+                    }
+                    if (best && best.blob.size <= PHOTO_TARGET_BYTES) break;
+                    w = Math.max(1, Math.round(w * 0.82));
+                    h = Math.max(1, Math.round(h * 0.82));
+                }
+            } finally { loaded.revoke(); }
+            if (!best) throw new Error('مش قادر أضغط الصورة');
+            const base64 = await blobToBase64(best.blob);
+            return { base64: base64, bytes: best.blob.size, w: best.w, h: best.h, quality: best.quality };
+        }
+
+        function onPhotoFileChosen(input, i) {
+            const file = input.files && input.files[0];
+            input.value = '';
+            if (file) uploadPatientPhoto(file, i);
+        }
+
+        async function getPhotoUsage(force) {
+            if (!currentUserUid) return { totalBytes: 0, count: 0 };
+            if (!force && photoUsageCache) return photoUsageCache;
+            try {
+                const snap = await db.collection(PHOTO_STATS_COLLECTION).doc(currentUserUid).get();
+                const d = (snap && snap.exists && snap.data()) ? snap.data() : {};
+                photoUsageCache = { totalBytes: Number(d.totalBytes) || 0, count: Number(d.count) || 0 };
+            } catch (e) {
+                photoUsageCache = photoUsageCache || { totalBytes: 0, count: 0 };
+            }
+            return photoUsageCache;
+        }
+
+        async function bumpPhotoUsage(deltaBytes, deltaCount) {
+            if (!currentUserUid) return;
+            const cur = await getPhotoUsage(false);
+            const next = {
+                uid: currentUserUid,
+                totalBytes: Math.max(0, cur.totalBytes + deltaBytes),
+                count: Math.max(0, cur.count + deltaCount),
+                updatedAt: new Date().toISOString()
+            };
+            photoUsageCache = next;
+            try {
+                await db.collection(PHOTO_STATS_COLLECTION).doc(currentUserUid).set(next, { merge: true });
+            } catch (e) { console.warn('photo stats', e); }
+        }
+
+        async function uploadPatientPhoto(file, i) {
+            if (!PHOTO_UPLOAD_ENABLED) return;
+            const p = patients[i];
+            if (!p || !currentUserUid) return;
+            const key = photoKeyFor(p.name);
+            triggerAlert('بنضغط الصورة...');
+            try {
+                const comp = await compressImageFile(file);
+                if (comp.bytes > PHOTO_DOC_MAX_BYTES) throw new Error('الصورة لسه كبيرة بعد الضغط');
+                const usage = await getPhotoUsage(true);
+                if (usage.totalBytes + comp.bytes > PHOTO_BUDGET_STOP_BYTES) {
+                    triggerAlert('مساحة الصور قربت تخلص. امسح صور قديمة الأول.', 'error');
+                    return;
+                }
+                await db.collection(PHOTO_COLLECTION).add({
+                    uid: currentUserUid,
+                    patientKey: key,
+                    patientName: p.name || '',
+                    data: comp.base64,
+                    mime: 'image/jpeg',
+                    bytes: comp.bytes,
+                    w: comp.w, h: comp.h, quality: comp.quality,
+                    at: new Date().toISOString(),
+                    app: 'shobra-clinic'
+                });
+                await bumpPhotoUsage(comp.bytes, 1);
+                triggerAlert('تم رفع الصورة (' + Math.round(comp.bytes / 1024) + ' ك.ب)');
+                await loadPatientPhotos(i, true);
+            } catch (e) {
+                console.error('photo upload', e);
+                if (e && e.code === 'permission-denied') patientPhotosState[key] = 'denied';
+                paintPatientPhotos(i);
+                triggerAlert(photoFailText(e) + ': ' + (e && e.message ? e.message : ''), 'error');
+            }
+        }
+
+        async function loadPatientPhotos(i, force) {
+            const p = patients[i];
+            if (!p || !currentUserUid) return;
+            const key = photoKeyFor(p.name);
+            if (!force && patientPhotosState[key] === 'ready') { paintPatientPhotos(i); return; }
+            patientPhotosState[key] = 'loading';
+            paintPatientPhotos(i);
+            try {
+                const snap = await db.collection(PHOTO_COLLECTION)
+                    .where('uid', '==', currentUserUid)
+                    .where('patientKey', '==', key)
+                    .get();
+                const list = [];
+                snap.forEach(function (doc) {
+                    const d = doc.data() || {};
+                    if (!d.data) return;
+                    list.push({
+                        id: doc.id,
+                        dataUrl: 'data:' + (d.mime || 'image/jpeg') + ';base64,' + d.data,
+                        bytes: Number(d.bytes) || 0,
+                        at: d.at || ''
+                    });
+                });
+                list.sort(function (x, y) { return (x.at || '') < (y.at || '') ? 1 : -1; });
+                patientPhotosCache[key] = list;
+                patientPhotosState[key] = 'ready';
+                patientPhotosError[key] = '';
+            } catch (e) {
+                console.warn('photos load', e);
+                patientPhotosState[key] = (e && e.code === 'permission-denied') ? 'denied' : 'error';
+                patientPhotosError[key] = e && e.message ? e.message : '';
+            }
+            paintPatientPhotos(i);
+        }
+
+        function paintPatientPhotos(i) {
+            const wrap = document.getElementById('pfPhotosWrap');
+            const p = patients[i];
+            if (!wrap || !p) return;
+            const key = photoKeyFor(p.name);
+            const state = patientPhotosState[key] || 'loading';
+            const list = patientPhotosCache[key] || [];
+            const countEl = document.getElementById('pfPhotosCount');
+            if (countEl) countEl.textContent = state === 'ready' ? String(list.length) : '…';
+            if (state === 'loading') {
+                wrap.innerHTML = '<p class="text-slate-400 font-bold text-center py-4 text-sm"><i class="fa-solid fa-circle-notch fa-spin ml-2"></i>بنجيب صور المريض...</p>';
+                return;
+            }
+            if (state === 'denied') {
+                wrap.innerHTML = '<div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-right"><p class="font-black text-amber-800 text-sm mb-1">مش مسموح بالوصول لصور المرضى</p><p class="text-xs font-bold text-amber-700 leading-6">إعدادات الصلاحيات في Firebase مش بتسمح بمجموعة الصور. باقي الملف شغال عادي.</p></div>';
+                return;
+            }
+            if (state === 'error') {
+                wrap.innerHTML = '<div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-right"><p class="font-black text-slate-700 text-sm">مش قادرين نجيب الصور دلوقتي. افتح الملف تاني.</p></div>';
+                return;
+            }
+            if (!list.length) {
+                wrap.innerHTML = '<p class="text-slate-400 font-bold text-center py-4 text-sm">مفيش صور حالة مرفوعة.</p>';
+                paintPhotoUsageLine(i);
+                return;
+            }
+            wrap.innerHTML = '<div class="grid grid-cols-2 md:grid-cols-4 gap-3">' + list.map(function (ph) {
+                return '<div class="relative group rounded-2xl overflow-hidden border border-slate-100 bg-slate-50">'
+                    + '<a href="' + ph.dataUrl + '" target="_blank" rel="noopener"><img src="' + ph.dataUrl + '" alt="صورة حالة" class="w-full h-32 object-cover" loading="lazy"></a>'
+                    + '<button onclick="removePatientPhotoById(' + i + ', \'' + ph.id + '\')" class="absolute top-2 left-2 w-8 h-8 rounded-lg bg-white/90 text-rose-500 opacity-0 group-hover:opacity-100 transition flex items-center justify-center" title="إزالة"><i class="fa-solid fa-xmark"></i></button>'
+                    + '<p class="text-[10px] font-bold text-slate-400 px-2 py-1">' + String(ph.at || '').split('T')[0] + '</p>'
+                    + '</div>';
+            }).join('') + '</div>';
+            paintPhotoUsageLine(i);
+        }
+
+        // الأرقام كلها من نفس اللستة اللي بتتعرض فوق: عدد صور المريض وحجمها، وبعدها إجمالي العيادة لوحده
+        function paintPhotoUsageLine(i) {
+            const el = document.getElementById('pfPhotoUsage');
+            if (!el) return;
+            const p = patients[i];
+            const key = p ? photoKeyFor(p.name) : '';
+            const list = patientPhotosCache[key] || [];
+            const ownBytes = list.reduce(function (a, ph) { return a + (Number(ph.bytes) || 0); }, 0);
+            const size = function (n) {
+                if (!n) return '0 ك.ب';
+                return n >= 1024 * 1024 ? (n / (1024 * 1024)).toFixed(1) + ' ميجا' : Math.max(1, Math.round(n / 1024)) + ' ك.ب';
+            };
+            const own = 'صور المريض: ' + list.length + ' صورة · ' + size(ownBytes);
+            el.textContent = own;
+            getPhotoUsage(false).then(function (u) {
+                let line = own + ' · إجمالي العيادة: ' + u.count + ' صورة · ' + size(u.totalBytes) + ' من ' + Math.round(PHOTO_BUDGET_STOP_BYTES / (1024 * 1024)) + ' ميجا';
+                if (u.totalBytes >= PHOTO_BUDGET_WARN_BYTES) line += ' · المساحة قربت تخلص';
+                el.textContent = line;
+            }).catch(function () {});
+        }
+
+        function removePatientPhotoById(i, docId) {
+            const p = patients[i];
+            if (!p || !docId) return;
+            const key = photoKeyFor(p.name);
+            showCustomConfirm('الصورة هتتشال نهائي من ملف المريض. متأكد؟', async function () {
+                try {
+                    let bytes = 0;
+                    const hit = (patientPhotosCache[key] || []).filter(function (x) { return x.id === docId; })[0];
+                    if (hit) bytes = hit.bytes || 0;
+                    await db.collection(PHOTO_COLLECTION).doc(docId).delete();
+                    await bumpPhotoUsage(-bytes, -1);
+                    triggerAlert('تم مسح الصورة');
+                    await loadPatientPhotos(i, true);
+                } catch (e) {
+                    console.error('photo delete', e);
+                    triggerAlert(photoFailText(e) + ': ' + (e && e.message ? e.message : ''), 'error');
+                }
+            });
+        }
+
+        async function migratePatientPhotos(oldName, newName) {
+            const oldKey = photoKeyFor(oldName);
+            const newKey = photoKeyFor(newName);
+            if (oldKey === newKey || !currentUserUid) return;
+            try {
+                const snap = await db.collection(PHOTO_COLLECTION)
+                    .where('uid', '==', currentUserUid)
+                    .where('patientKey', '==', oldKey)
+                    .get();
+                const jobs = [];
+                snap.forEach(function (doc) {
+                    jobs.push(db.collection(PHOTO_COLLECTION).doc(doc.id).set({ patientKey: newKey, patientName: newName }, { merge: true }));
+                });
+                if (jobs.length) await Promise.all(jobs);
+                if (patientPhotosCache[oldKey]) { patientPhotosCache[newKey] = patientPhotosCache[oldKey]; delete patientPhotosCache[oldKey]; }
+            } catch (e) { console.warn('photo migrate', e); }
+        }
+
+        function estimateClinicDataBytes() {
+            try {
+                return new Blob([JSON.stringify({
+                    patientsList: (typeof patients !== 'undefined' ? patients : []),
+                    purchasesList: (typeof purchases !== 'undefined' ? purchases : []),
+                    shortagesList: (typeof shortages !== 'undefined' ? shortages : []),
+                    appointmentsList: (typeof appointments !== 'undefined' ? appointments : [])
+                })]).size;
+            } catch (e) { return 0; }
+        }
+
+        function refreshDataSizeLine() {
+            const el = document.getElementById('zzDataSize');
+            if (!el) return;
+            const bytes = estimateClinicDataBytes();
+            el.textContent = bytes >= 1048576
+                ? (bytes / 1048576).toFixed(1) + ' ميجا'
+                : Math.max(1, Math.round(bytes / 1024)) + ' ك.ب';
         }
 
         function openModal(i) {
@@ -1411,10 +2448,11 @@
             if(p.visits && p.visits.length > 0) {
                 p.visits.forEach((v) => {
                     let miniChartHtml = generateMiniDentalChartHTML(v.dentalChart);
-                    runningDebt += (v.totalCost - v.paidAmount);
-                    let badgeClass = runningDebt > 0 ? 'badge-rose' : (runningDebt < 0 ? 'badge-green' : 'badge-gray');
-                    let debtText = runningDebt > 0 ? `متبقي: ${fmt(runningDebt)} ج` : (runningDebt < 0 ? `رصيد بزيادة: ${fmt(Math.abs(runningDebt))} ج` : `خالص`);
-                    html += `<div class="bg-white p-5 rounded-2xl border border-slate-100 mb-4 shadow-sm"><div class="flex justify-between items-center mb-4 border-b border-slate-50 pb-3"><span class="badge badge-emerald">${v.date.replace(/-/g, '/')}</span><span class="font-black text-slate-800 text-lg">${v.proc}</span></div>${miniChartHtml}<div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 px-4 py-3 rounded-xl border border-slate-100"><div class="flex gap-4"><span class="text-sm font-bold text-slate-600">التكلفة: ${fmt(v.totalCost)}</span><span class="text-slate-300">|</span><span class="text-sm font-bold text-green-600">المدفوع: ${fmt(v.paidAmount)}</span></div><span class="badge ${badgeClass}">${debtText}</span></div></div>`;
+                    const __isPay = isPaymentVisit(v);
+                    if (!__isPay) runningDebt += ((Number(v.totalCost) || 0) - (Number(v.paidAmount) || 0));
+                    let badgeClass = __isPay ? 'badge-green' : (runningDebt > 0 ? 'badge-rose' : (runningDebt < 0 ? 'badge-green' : 'badge-gray'));
+                    let debtText = __isPay ? `سداد على ديون: ${fmt(v.paidAmount)} ج` : (runningDebt > 0 ? `متبقي: ${fmt(runningDebt)} ج` : (runningDebt < 0 ? `رصيد بزيادة: ${fmt(Math.abs(runningDebt))} ج` : `خالص`));
+                    html += `<div class="bg-white p-5 rounded-2xl border border-slate-100 mb-4 shadow-sm"><div class="flex justify-between items-center mb-4 border-b border-slate-50 pb-3"><span class="badge badge-emerald">${v.date.replace(/-/g, '/')}</span><span class="font-black text-slate-800 text-lg">${v.proc}</span></div>${miniChartHtml}<div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 px-4 py-3 rounded-xl border border-slate-100">${__isPay ? '<span class="text-sm font-bold text-green-700">دفعة على الحساب</span>' : `<div class="flex gap-4"><span class="text-sm font-bold text-slate-600">التكلفة: ${fmt(v.totalCost)}</span><span class="text-slate-300">|</span><span class="text-sm font-bold text-green-600">المدفوع: ${fmt(v.paidAmount)}</span></div>`}<span class="badge ${badgeClass}">${debtText}</span></div></div>`;
                 });
             } else html = '<p class="text-slate-400 text-sm font-bold text-center py-4">لا يوجد تفاصيل.</p>';
             
@@ -1435,8 +2473,8 @@
             const dDate = document.getElementById('dailyAccountDate').value; 
             const mDate = document.getElementById('monthlyAccountDate').value; 
             
-            let dTot = 0, dCash = 0, dActiveDebt = 0;
-            let mTot = 0, mCash = 0, mActiveDebt = 0;
+            let dTot = 0, dCash = 0, dActiveDebt = 0, dDocShare = 0;
+            let mTot = 0, mCash = 0, mActiveDebt = 0, mDocShare = 0;
             
             patients.forEach(p => { 
                 if (p.visits) {
@@ -1458,11 +2496,13 @@
                         if (v.date === dDate) { 
                             if (v.proc !== 'تسديد دفعة حساب') dTot += v.totalCost; 
                             dCash += v.paidAmount; 
+                            dDocShare += doctorShareOf(v);
                             dActiveDebt += (v.tempActiveDebt || 0); 
                         } 
-                        if (mDate && v.date && v.date.startsWith(mDate)) { 
+                        if (mDate && dateInfo(v.date).m === mDate) { 
                             if (v.proc !== 'تسديد دفعة حساب') mTot += v.totalCost; 
                             mCash += v.paidAmount; 
+                            mDocShare += doctorShareOf(v);
                             mActiveDebt += (v.tempActiveDebt || 0); 
                         } 
                     }); 
@@ -1471,7 +2511,7 @@
             
             document.getElementById('dailyTotalVal').innerText = fmt(dTot) + ' ج'; 
             document.getElementById('dailyCashCollected').innerText = fmt(dCash) + ' ج'; 
-            document.getElementById('dailyDocCashShare').innerText = fmt((dCash * 0.40).toFixed(0)) + ' ج'; 
+            document.getElementById('dailyDocCashShare').innerText = fmt(dDocShare) + ' ج'; 
             
             let dDebtEl = document.getElementById('dailyDebtGenerated');
             dDebtEl.innerText = fmt(dActiveDebt) + ' ج';
@@ -1480,7 +2520,7 @@
 
             document.getElementById('monthlyTotalVal').innerText = fmt(mTot) + ' ج'; 
             document.getElementById('monthlyCashCollected').innerText = fmt(mCash) + ' ج'; 
-            document.getElementById('monthlyDocCashShare').innerText = fmt((mCash * 0.40).toFixed(0)) + ' ج'; 
+            document.getElementById('monthlyDocCashShare').innerText = fmt(mDocShare) + ' ج'; 
             
             let mDebtEl = document.getElementById('monthlyDebtGenerated');
             mDebtEl.innerText = fmt(mActiveDebt) + ' ج';
@@ -1518,7 +2558,7 @@
                     if (p.visits) {
                         let monthlyDebt = 0;
                         p.visits.forEach(v => {
-                            if (v.date && v.date.startsWith(mDate) && v.proc !== 'تسديد دفعة حساب') {
+                            if (dateInfo(v.date).m === mDate && v.proc !== 'تسديد دفعة حساب') {
                                 monthlyDebt += (v.tempActiveDebt || 0);
                             }
                         });
@@ -1549,6 +2589,383 @@
             document.getElementById('debtDetailsModal').classList.add('hidden');
         }
 
+        /* ====== الديون الميؤوس منها ====== */
+        function toggleBadDebtByName(name) {
+            const p = patients.find(x => x.name === name);
+            if (!p) return;
+            if (p.badDebt) {
+                showCustomConfirm(`ترجّع دين «${name}» لخانة الديون النشطة؟`, function () {
+                    delete p.badDebt;
+                    delete p.badDebtAt;
+                    renderAllAccounts(); renderBadDebts(); renderTable();
+                    saveAndSyncSystemData();
+                    triggerAlert('رجع للديون النشطة');
+                });
+            } else {
+                showCustomConfirm(`تنقل دين «${name}» لتبويب الميؤوس منها؟ الدين مش بيتمسح، وبترجع في أي وقت.`, function () {
+                    p.badDebt = true;
+                    p.badDebtAt = new Date().toISOString();
+                    renderAllAccounts(); renderBadDebts(); renderTable();
+                    saveAndSyncSystemData();
+                    triggerAlert('اتنقل لديون ميؤوس منها');
+                });
+            }
+        }
+
+        function renderBadDebts() {
+            const box = document.getElementById('badDebtsListContainer');
+            const totalEl = document.getElementById('badDebtsTotal');
+            if (!box) return;
+            const list = patients.filter(p => p.badDebt && (Number(p.debt) || 0) > 0);
+            const total = list.reduce((sum, p) => sum + (Number(p.debt) || 0), 0);
+            if (totalEl) totalEl.innerText = fmt(total) + ' ج';
+            box.innerHTML = '';
+            if (list.length === 0) {
+                box.innerHTML = '<div class="col-span-full text-center py-12 text-slate-400 font-black text-lg bg-slate-50 rounded-3xl border border-dashed border-slate-200">مفيش ديون متحوّلة هنا. من تبويب الديون، دوس «ميؤوس منه» على أي دين عايز تشيله من القايمة.</div>';
+                return;
+            }
+            list.slice().sort((a, b) => (Number(b.debt) || 0) - (Number(a.debt) || 0)).forEach(p => {
+                const idx = patients.indexOf(p);
+                const when = p.badDebtAt ? new Date(p.badDebtAt).toLocaleDateString('ar-EG-u-nu-latn') : '';
+                box.innerHTML += `
+                    <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="font-black text-slate-800 text-lg">${p.name}</h3>
+                                <p class="text-[11px] font-bold text-slate-400 mt-1">${when ? 'اتنقل في ' + when : ''}</p>
+                            </div>
+                            <span class="badge badge-gray">${p.visits ? p.visits.length : 1} زيارة</span>
+                        </div>
+                        <div class="bg-slate-50 rounded-2xl p-4 text-center mb-3">
+                            <p class="text-[11px] font-bold text-slate-400 mb-1">المبلغ المتبقي</p>
+                            <p class="font-black text-2xl text-slate-700">${fmt(p.debt)} ج</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openPatientFile(${idx})" class="flex-1 bg-white border border-slate-200 text-slate-600 hover:text-emerald-600 py-2.5 rounded-xl font-black text-xs transition"><i class="fa-solid fa-folder-open ml-1"></i> الملف</button>
+                            <button onclick="toggleBadDebtByName(this.dataset.name)" data-name="${p.name}" class="flex-1 bg-green-50 text-green-700 hover:bg-green-100 py-2.5 rounded-xl font-black text-xs transition"><i class="fa-solid fa-rotate-left ml-1"></i> رجّعه للديون</button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        /* ====== التقرير الشهري ====== */
+        // الدفعة بتتسجل كزيارة لوحدها (تكلفة 0 ومدفوع أكبر من 0) أو بالوسم الجديد kind:'payment'.
+        // الزيارة العادية هي اللي بتولد دين، والدفعة ما بتقللش دين الشهر اللي اتولدت فيه.
+        function dateInfo(v) {
+            // بيرجع { m: 'yyyy-mm', s: 20261205, ok: true } لو التاريخ مفهوم، أو ok:false لو فاضي أو مش مفهوم.
+            // الغرض: السطور اللي تاريخها مكتوب بشكل تاني (05/12/2026) تتحسب في شهرها بدل ما تختفي.
+            if (v === null || v === undefined) return { m: '', s: 0, ok: false };
+            if (typeof v === 'object') {
+                let d = null;
+                try { if (typeof v.toDate === 'function') d = v.toDate(); else if (v instanceof Date) d = v; } catch (e) { d = null; }
+                if (d && !isNaN(d.getTime())) {
+                    const mm = d.getMonth() + 1, dd = d.getDate();
+                    return { m: d.getFullYear() + '-' + String(mm).padStart(2, '0'), s: d.getFullYear() * 10000 + mm * 100 + dd, ok: true };
+                }
+                return { m: '', s: 0, ok: false };
+            }
+            const str = String(v).trim();
+            if (!str) return { m: '', s: 0, ok: false };
+            let y = 0, mo = 0, da = 0;
+            let mm2 = str.match(/^(\d{4})[-\/.](\d{1,2})(?:[-\/.](\d{1,2}))?/);
+            if (mm2) { y = Number(mm2[1]); mo = Number(mm2[2]); da = Number(mm2[3] || 1); }
+            else {
+                // dd/mm/yyyy بالعرف المصري
+                mm2 = str.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);
+                if (!mm2) return { m: '', s: 0, ok: false };
+                da = Number(mm2[1]); mo = Number(mm2[2]); y = Number(mm2[3]);
+            }
+            if (!(y >= 1900 && y <= 2200) || !(mo >= 1 && mo <= 12) || !(da >= 1 && da <= 31)) return { m: '', s: 0, ok: false };
+            return { m: y + '-' + String(mo).padStart(2, '0'), s: y * 10000 + mo * 100 + da, ok: true };
+        }
+
+        // توزيع دفعات المريض على أقدم دين أول بأول. نفس الحساب بيستخدمه التقرير وشاشة النهارده.
+        function allocPatientDebts(p) {
+            const rows = (p.visits || []).filter(v => !isPaymentVisit(v))
+                .map(v => { const di = dateInfo(v.date); return { d: v.date || '', s: di.s, born: Math.max(0, (Number(v.totalCost) || 0) - (Number(v.paidAmount) || 0)), paid: 0, proc: (v.proc || 'غير محدد'), apps: [] }; })
+                .filter(r => r.born > 0 && r.s > 0)
+                .sort((a, b) => a.s - b.s);
+            if (!rows.length) return rows;
+            const pays = (p.visits || []).filter(isPaymentVisit)
+                .map(v => { const di = dateInfo(v.date); return { d: v.date || '', s: di.s, a: Number(v.paidAmount) || 0 }; })
+                .filter(x => x.a > 0)
+                .sort((a, b) => a.s - b.s);
+            pays.forEach(pay => {
+                let left = pay.a;
+                rows.forEach(r => {
+                    if (left <= 0 || pay.s < r.s) return;
+                    const room = r.born - r.paid;
+                    if (room <= 0) return;
+                    const use = Math.min(room, left);
+                    r.paid += use; r.apps.push({ d: pay.d, a: use }); left -= use;
+                });
+            });
+            return rows;
+        }
+
+        // نصيب الطبيب من أي سطر: ٤٠٪ زي العادي، أو المبلغ كله لو السطر معلّم إنه دفعة كاملة ليه.
+        // السطور القديمة مفيهاش العلامة دي، فبتفضل ٤٠٪ من غير أي ترحيل.
+        function doctorShareOf(v) {
+            const paid = Number(v && v.paidAmount) || 0;
+            if (v && v.doctorFull) return paid;
+            return Math.round(paid * 0.4);
+        }
+
+        function updateDoctorFullHint() {
+            const cb = document.getElementById('doctorFullPay');
+            const hint = document.getElementById('doctorFullHint');
+            if (!cb || !hint) return;
+            const amt = parseFloat(document.getElementById('paidAmount').value) || 0;
+            if (!cb.checked) {
+                hint.innerText = 'المبلغ اللي في «المدفوع كاش» هيتحسب بالنسبه العاديه ٤٠٪';
+                hint.className = 'block text-[11px] font-bold text-slate-400 mt-1';
+            } else if (amt > 0) {
+                hint.innerText = 'هيتسجل ' + fmt(amt) + ' ج كاملة ليك، والعياده مش واخده منها حاجه';
+                hint.className = 'block text-[11px] font-bold text-emerald-700 mt-1';
+            } else {
+                hint.innerText = 'اكتب المبلغ اللي خدته في «المدفوع كاش»';
+                hint.className = 'block text-[11px] font-bold text-emerald-700 mt-1';
+            }
+        }
+
+        function isPaymentVisit(v) {
+            if (!v) return false;
+            if (v.kind === 'payment') return true;
+            const proc = (v.proc || '').trim();
+            if (proc === 'تسديد دفعة حساب' || proc === 'تسديد دفعة') return true;
+            const total = Number(v.totalCost) || 0;
+            const paid = Number(v.paidAmount) || 0;
+            return total <= 0 && paid > 0;
+        }
+
+        let lastReportDetail = {};
+        const reportTone = { green: 'text-green-600', rose: 'text-rose-600', slate: 'text-slate-800' };
+        function openReportSheet(kind) {
+            const d = lastReportDetail[kind];
+            const sheet = document.getElementById('reportSheet');
+            const body = document.getElementById('reportSheetBody');
+            if (!d || !sheet || !body) return;
+            const rows = d.rows.slice().sort((a, b) => (a.d || '') < (b.d || '') ? 1 : -1);
+            const rowsHtml = rows.length === 0
+                ? '<p class="text-slate-400 font-bold text-center py-10 text-sm">مفيش تفاصيل للرقم ده في الشهر.</p>'
+                : rows.map(r => `
+                    <button type="button" onclick="closeReportSheet(); openPatientFile(${r.i});" class="w-full text-right flex items-center justify-between gap-3 bg-slate-50 hover:bg-white border border-slate-100 hover:border-slate-200 rounded-2xl p-4 mb-2 transition">
+                        <span class="min-w-0">
+                            <span class="block font-black text-slate-800 text-sm truncate">${r.n}</span>
+                            <span class="block text-[11px] font-bold text-slate-400 mt-0.5">${String(r.d || '').replace(/-/g, '/')} · ${r.label}</span>
+                            ${r.sub ? '<span class="block text-[11px] font-black text-slate-600 mt-1">' + r.sub + '</span>' : ''}
+                        </span>
+                        <span class="font-black ${reportTone[r.tone] || 'text-slate-800'} shrink-0">${fmt(r.a)} ج</span>
+                    </button>`).join('');
+            document.getElementById('reportSheetTitle').textContent = d.title;
+            document.getElementById('reportSheetNote').textContent = d.note || '';
+            const footHtml = (d.foot || []).map(f => `<div class="flex justify-between items-center bg-slate-50 rounded-xl p-3 mt-2"><span class="text-sm font-bold text-slate-500">${f.k}</span><span class="font-black text-slate-800">${fmt(f.v)} ج</span></div>`).join('');
+            body.innerHTML = rowsHtml
+                + `<div class="flex justify-between items-center bg-slate-800 text-white rounded-2xl p-4 mt-3"><span class="font-black text-sm">الإجمالي</span><span class="font-black text-xl">${fmt(d.total)} ج</span></div>`
+                + footHtml
+                + (d.footNote ? `<p class="text-[11px] font-bold text-slate-400 mt-2">${d.footNote}</p>` : '')
+                + `<p class="text-[11px] font-bold text-slate-400 mt-3">دوس على أي سطر يفتح ملف المريض.</p>`;
+            sheet.classList.remove('hidden');
+        }
+        function closeReportSheet() { const s = document.getElementById('reportSheet'); if (s) s.classList.add('hidden'); }
+        function toggleReportMore() {
+            const box = document.getElementById('reportMore');
+            const ch = document.getElementById('reportMoreChevron');
+            if (!box) return;
+            box.classList.toggle('hidden');
+            if (ch) ch.className = box.classList.contains('hidden') ? 'fa-solid fa-chevron-down mr-2 text-[10px]' : 'fa-solid fa-chevron-up mr-2 text-[10px]';
+        }
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeReportSheet(); });
+
+        function renderMonthlyReport() {
+            closeReportSheet();
+            const box = document.getElementById('monthlyReportBody');
+            const input = document.getElementById('reportMonthInput');
+            if (!box || !input) return;
+            const month = input.value;
+            if (!month) { box.innerHTML = '<p class="text-center text-slate-400 font-bold py-8">اختار الشهر الأول.</p>'; return; }
+
+            let revenue = 0, charged = 0, debtGenerated = 0, debtPaid = 0, visitsCount = 0, paymentsCount = 0, docShareTotal = 0, hasFullPay = false;
+            const patientNames = {};
+            const procCount = {};
+            const detail = { charged: [], cash: [], born: [], share: [], paid: [] };
+            const undated = [];
+            patients.forEach((p, pIdx) => {
+                (p.visits || []).forEach(v => {
+                    const vInfo = dateInfo(v.date);
+                    if (vInfo.m !== month) {
+                        // مفيش سطر بيتشال في السكوت: اللي تاريخه مش مفهوم بيتجمع ويظهر في سطر لوحده
+                        if (!vInfo.ok) undated.push({ n: p.name, d: (v.date === '' || v.date === null || v.date === undefined) ? 'بدون تاريخ' : String(v.date), a: isPaymentVisit(v) ? (Number(v.paidAmount) || 0) : (Number(v.totalCost) || 0), label: (v.proc || 'غير محدد'), i: pIdx, tone: 'rose' });
+                        return;
+                    }
+                    patientNames[(p.name || '').trim().toLowerCase()] = true;
+                    const paid = Number(v.paidAmount) || 0;
+                    const total = Number(v.totalCost) || 0;
+                    const procName = (v.proc || 'غير محدد').trim();
+                    revenue += paid;
+                    if (isPaymentVisit(v)) {
+                        paymentsCount++;
+                        debtPaid += paid;
+                        if (paid) { detail.cash.push({ n: p.name, d: v.date, a: paid, label: 'دفعة على حساب · مش ضمن تكلفة الشهر', i: pIdx, tone: 'green' }); detail.paid.push({ n: p.name, d: v.date, a: paid, label: 'دفعة على حساب · مش ضمن تكلفة الشهر', i: pIdx, tone: 'green' }); }
+                    } else {
+                        visitsCount++;
+                        charged += total;
+                        const born = Math.max(0, total - paid);
+                        debtGenerated += born;
+                        procCount[procName] = (procCount[procName] || 0) + 1;
+                        if (total) detail.charged.push({ n: p.name, d: v.date, a: total, label: procName, i: pIdx, tone: 'slate' });
+                        if (paid) detail.cash.push({ n: p.name, d: v.date, a: paid, label: 'دفعة على زيارة · ' + procName, i: pIdx, tone: 'green' });
+                        if (born) detail.born.push({ n: p.name, d: v.date, a: born, label: procName, i: pIdx, tone: 'rose', sub: (Number(p.debt) || 0) > 0 ? ('عليه دلوقتي: ' + fmt(Number(p.debt) || 0) + ' ج') : 'حسابه خالص دلوقتي' });
+                    }
+                    if (paid) {
+                        const share = doctorShareOf(v);
+                        if (v.doctorFull) hasFullPay = true;
+                        docShareTotal += share;
+                        if (share) detail.share.push({ n: p.name, d: v.date, a: share, label: procName + (v.doctorFull ? ' · كاملة للطبيب' : ' · 40%'), i: pIdx, tone: 'slate' });
+                    }
+                });
+            });
+            const bornByPatient = {};
+            detail.born.forEach(r => { bornByPatient[r.i] = (bornByPatient[r.i] || 0) + r.a; });
+            let bornPaidLater = 0;
+            Object.keys(bornByPatient).forEach(k => {
+                const dates = detail.born.filter(r => String(r.i) === k).map(r => r.d).sort();
+                const firstDate = dates[0] || '';
+                const later = detail.paid.filter(r => String(r.i) === k && String(r.d) > String(firstDate)).reduce((a, r) => a + r.a, 0);
+                bornPaidLater += Math.min(later, bornByPatient[k]);
+            });
+            // الديون بتتشال أول بأول: دفعات المريض بتتوزع على أقدم زيارة عليها دين (بأي شهر)،
+            // وكارت الشهر بياخد اللي لسه على زيارات الشهر ده بعد التوزيع.
+            let bornOutstanding = 0, bornGenerated2 = 0, bornPaidApplied = 0;
+            const bornAlloc = [], bornRows = [], bornPaidRows = [];
+            patients.forEach((p, pIdx) => {
+                const all = allocPatientDebts(p);
+                if (!all.length) return;
+                all.forEach(r => {
+                    if (dateInfo(r.d).m !== month) return;
+                    bornGenerated2 += r.born;
+                    bornPaidApplied += r.paid;
+                    bornRows.push({ n: p.name, d: r.d, a: r.born, label: r.proc, i: pIdx, tone: 'rose' });
+                    r.apps.forEach(ap => bornPaidRows.push({ n: p.name, d: ap.d, a: ap.a, label: 'سداد على ' + r.proc + ' · زيارة ' + String(r.d).replace(/-/g, '/'), i: pIdx, tone: 'green' }));
+                    const rest = r.born - r.paid;
+                    if (rest <= 0) return;
+                    bornOutstanding += rest;
+                    bornAlloc.push({ n: p.name, d: r.d, a: rest, label: r.proc, i: pIdx, tone: 'rose',
+                        sub: 'اتولد ' + fmt(r.born) + ' ج · اتسدد ' + fmt(r.paid) + ' ج' });
+                });
+            });
+            lastReportDetail = {
+                charged: { title: 'إجمالي التكلفة المسجلة', note: 'كل زيارة أو إجراء اتسجل في الشهر بتكلفته', rows: detail.charged, total: charged },
+                cash: { title: 'اللي اتقبض كاش', note: 'الدفعات المقدمة على الزيارات + سطور السداد', rows: detail.cash, total: revenue },
+                bornGen: { title: 'ديون اتولدت في الشهر', note: 'تكلفة كل زيارة ناقص اللي اتدفع فيها وقتها، قبل أي سداد بعد كده', rows: bornRows, total: bornGenerated2 },
+                bornPaid: { title: 'اتسدد منه', note: 'دفعات اتدفعت بعد كده على ديون الشهر، وبتتوزع أول بأول على أقدم زيارة عليها دين', rows: bornPaidRows, total: bornPaidApplied },
+                bornLeft: { title: 'الباقي منها', note: 'اللي لسه على المرضى من زيارات الشهر بعد كل اللي اتدفع', rows: bornAlloc, total: bornOutstanding,
+                    footNote: 'اتولد ' + fmt(bornGenerated2) + ' ج · اتسدد ' + fmt(bornPaidApplied) + ' ج · الباقي ' + fmt(bornOutstanding) + ' ج' },
+                noDate: { title: 'سطور تاريخها غير مقروء', note: 'السطور دي مش داخلة في أي شهر لأن تاريخها فاضي أو مكتوب بشكل مش مفهوم. افتح ملف المريض وعدّل تاريخها، ومش هتتحسب غير لما يبقى ليها تاريخ.', rows: undated, total: undated.reduce((a, r) => a + (Number(r.a) || 0), 0) },
+                share: { title: 'حصة الطبيب من الكاش', note: hasFullPay ? '٤٠٪ من المبالغ العادية، والدفعات الكاملة بتتحسب ١٠٠٪ ليك' : '40% من كل مبلغ اتقبض فعلاً في الشهر', rows: detail.share, total: docShareTotal },
+                paid: { title: 'سداد على ديون', note: 'كل مبلغ اتدفع على حساب، بتاريخه واسم صاحبه', rows: detail.paid, total: debtPaid }
+            };
+            const purchasesTotal = purchases.filter(x => x.date && x.date.indexOf(month) === 0).reduce((a, b) => a + (Number(b.total) || 0), 0);
+            const treatments = Object.keys(procCount).map(k => ({ name: k, count: procCount[k] })).sort((a, b) => b.count - a.count).slice(0, 8);
+            const maxCount = treatments.length ? treatments[0].count : 1;
+            let monthLabel = month;
+            try {
+                const parts = month.split('-');
+                monthLabel = new Date(Number(parts[0]), Number(parts[1]) - 1, 1).toLocaleDateString('ar-EG-u-nu-latn', { month: 'long', year: 'numeric' });
+            } catch (e) {}
+
+            const treatmentsHtml = treatments.length === 0 ? '<p class="text-slate-400 font-bold text-center py-6">مفيش علاجات مسجلة في الشهر ده.</p>' :
+                treatments.map((t, i) => `
+                    <div class="mb-3">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-black text-slate-700 text-sm">${i + 1}. ${t.name}</span>
+                            <span class="font-black text-emerald-600 text-sm">${t.count} مرة</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5"><div class="bg-emerald-500 h-2.5 rounded-full" style="width:${Math.round((t.count / maxCount) * 100)}%"></div></div>
+                    </div>`).join('');
+
+            box.innerHTML = `
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="badge badge-emerald text-base px-5 py-2">تقرير شهر ${monthLabel}</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 mb-3">
+                    <button type="button" onclick="event.stopPropagation(); openReportSheet('cash')" class="text-right bg-green-50 border border-green-100 rounded-3xl p-6 hover:bg-green-100/70 transition">
+                        <p class="text-xs font-bold text-green-700 mb-2"><i class="fa-solid fa-money-bill-wave ml-1"></i> اللي اتقبض كاش</p>
+                        <p class="font-black text-4xl text-green-700">${fmt(revenue)} ج</p>
+                        <p class="text-[11px] font-bold text-green-700 mt-1 opacity-70">دوس تشوف كل سطر <i class="fa-solid fa-angle-left text-[9px]"></i></p>
+                    </button>
+                    <button type="button" onclick="event.stopPropagation(); openReportSheet('bornGen')" class="text-right bg-rose-50 border border-rose-100 rounded-3xl p-6 hover:bg-rose-100/70 transition">
+                        <p class="text-xs font-bold text-rose-700 mb-2"><i class="fa-solid fa-receipt ml-1"></i> ديون اتولدت في الشهر</p>
+                        <p class="font-black text-4xl text-rose-600">${fmt(bornGenerated2)} ج</p>
+                        <p class="text-[11px] font-bold text-rose-700 mt-1 opacity-70">دوس تشوف كل سطر <i class="fa-solid fa-angle-left text-[9px]"></i></p>
+                    </button>
+                    <button type="button" onclick="event.stopPropagation(); openReportSheet('bornPaid')" class="text-right bg-white border border-slate-200 rounded-3xl p-6 hover:bg-slate-50 transition">
+                        <p class="text-xs font-bold text-slate-500 mb-2"><i class="fa-solid fa-hand-holding-dollar ml-1"></i> اتسدد منه</p>
+                        <p class="font-black text-4xl text-green-700">${fmt(bornPaidApplied)} ج</p>
+                        <p class="text-[11px] font-bold text-slate-400 mt-1">دوس تشوف كل سطر <i class="fa-solid fa-angle-left text-[9px]"></i></p>
+                    </button>
+                    <button type="button" onclick="event.stopPropagation(); openReportSheet('bornLeft')" class="text-right bg-white border border-slate-200 rounded-3xl p-6 hover:bg-slate-50 transition">
+                        <p class="text-xs font-bold text-slate-500 mb-2"><i class="fa-solid fa-hourglass-half ml-1"></i> الباقي منها</p>
+                        <p class="font-black text-4xl text-rose-600">${fmt(bornOutstanding)} ج</p>
+                        <p class="text-[11px] font-bold text-slate-400 mt-1">دوس تشوف كل سطر <i class="fa-solid fa-angle-left text-[9px]"></i></p>
+                    </button>
+                    <button type="button" onclick="event.stopPropagation(); openReportSheet('share')" class="text-right bg-slate-800 rounded-3xl p-6 hover:opacity-90 transition">
+                        <p class="text-xs font-bold text-slate-300 mb-2"><i class="fa-solid fa-calculator ml-1"></i> حصة الطبيب من الكاش</p>
+                        <p class="font-black text-4xl text-white">${fmt(docShareTotal)} ج</p>
+                        <p class="text-[11px] font-bold text-slate-400 mt-1">دوس تشوف كل سطر <i class="fa-solid fa-angle-left text-[9px]"></i></p>
+                    </button>
+                </div>
+                <p class="text-[11px] font-bold text-slate-500 text-center ${undated.length ? 'mb-2' : 'mb-5'}">${Object.keys(patientNames).length} مريض · ${visitsCount} زيارة و ${paymentsCount} عملية سداد في الشهر</p>
+                ${undated.length ? `<button type="button" onclick="event.stopPropagation(); openReportSheet('noDate')" class="block mx-auto text-[11px] font-black text-rose-700 bg-rose-50 border border-rose-100 rounded-xl px-4 py-2 mb-5 hover:bg-rose-100 transition"><i class="fa-solid fa-triangle-exclamation ml-1"></i> ${undated.length} سطر تاريخه غير مقروء ومش داخل في أي شهر · دوس تشوفه</button>` : ''}
+
+                <div class="mb-6">
+                    <button type="button" onclick="toggleReportMore()" class="w-full flex items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl px-5 py-4 hover:bg-slate-50 transition">
+                        <span class="font-black text-slate-700 text-sm">أرقام تانية عن الشهر</span>
+                        <span class="text-[11px] font-bold text-slate-400">إجمالي التكلفة · سداد على ديون · الصافي · المشتريات <i id="reportMoreChevron" class="fa-solid fa-chevron-down mr-2 text-[10px]"></i></span>
+                    </button>
+                    <div id="reportMore" class="hidden mt-2 space-y-2">
+                        <button type="button" onclick="event.stopPropagation(); openReportSheet('charged')" class="w-full flex justify-between items-center bg-slate-50 hover:bg-slate-100 rounded-xl p-3 transition"><span class="text-sm font-bold text-slate-500">إجمالي التكلفة المسجلة</span><span class="font-black text-slate-800">${fmt(charged)} ج <i class="fa-solid fa-angle-left text-[10px] text-slate-400 mr-1"></i></span></button>
+                        <div class="flex justify-between items-center bg-slate-50 rounded-xl p-3"><span class="text-sm font-bold text-slate-500">ديون اتولدت في الشهر</span><span class="font-black text-slate-800">${fmt(debtGenerated)} ج</span></div>
+                        <button type="button" onclick="event.stopPropagation(); openReportSheet('paid')" class="w-full flex justify-between items-center bg-slate-50 hover:bg-slate-100 rounded-xl p-3 transition"><span class="text-sm font-bold text-slate-500">سداد على ديون</span><span class="font-black text-green-600">${fmt(debtPaid)} ج <i class="fa-solid fa-angle-left text-[10px] text-slate-400 mr-1"></i></span></button>
+                        <div class="flex justify-between items-center bg-slate-50 rounded-xl p-3"><span class="text-sm font-bold text-slate-500">صافي تغير المديونية</span><span class="font-black ${(debtGenerated - debtPaid) > 0 ? 'text-rose-600' : 'text-slate-800'}">${fmt(debtGenerated - debtPaid)} ج</span></div>
+                        <div class="flex justify-between items-center bg-slate-50 rounded-xl p-3"><span class="text-sm font-bold text-slate-500">المشتريات</span><span class="font-black text-slate-800">${fmt(purchasesTotal)} ج</span></div>
+                        <div class="flex justify-between items-center bg-slate-50 rounded-xl p-3"><span class="text-sm font-bold text-slate-500">الصافي بعد المشتريات</span><span class="font-black text-slate-800">${fmt(revenue - purchasesTotal)} ج</span></div>
+                        <div class="flex justify-between items-center bg-slate-50 rounded-xl p-3"><span class="text-sm font-bold text-slate-500">عدد الزيارات</span><span class="font-black text-slate-800">${visitsCount}</span></div>
+                        <div class="flex justify-between items-center bg-slate-50 rounded-xl p-3"><span class="text-sm font-bold text-slate-500">عدد المرضى</span><span class="font-black text-slate-800">${Object.keys(patientNames).length}</span></div>
+                        <p class="text-[11px] font-bold text-slate-400 px-1">الديون بتتحسب وقت الزيارة وتفضل ثابتة، والدفعة اللي بعدها بتتسجل لوحدها وما بتنقصهاش.</p>
+                    </div>
+                </div>
+
+                <div class="premium-card p-6">
+                    <h3 class="text-lg font-black text-slate-800 mb-4"><i class="fa-solid fa-tooth text-emerald-500 ml-2"></i>أكتر العلاجات</h3>
+                    ${treatmentsHtml}
+                </div>`; 
+        }
+
+        // دفع من شاشة الديون: بيسجل سطر سداد بتاريخ النهارده على نفس المريض، ويقلل اللي عليه.
+        function payFromDebts(btn) {
+            const name = btn.getAttribute('data-name');
+            const input = btn.parentElement.querySelector('input');
+            const amt = parseFloat(input ? input.value : '') || 0;
+            const idx = patients.findIndex(p => p.name === name);
+            if (idx === -1) return triggerAlert('مش لاقي المريض في السجل', 'error');
+            const p = patients[idx];
+            const owed = Number(p.debt) || 0;
+            if (owed <= 0) return triggerAlert('مفيش مبلغ مطلوب من ' + name, 'error');
+            if (amt <= 0) return triggerAlert('اكتب المبلغ الأول', 'error');
+            if (amt > owed) return triggerAlert('المبلغ أكبر من اللي عليه: ' + fmt(owed) + ' ج', 'error');
+            const n = new Date();
+            const dk = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+            if (!p.visits) p.visits = [];
+            p.visits.push({ date: dk, proc: 'تسديد دفعة حساب', totalCost: 0, paidAmount: amt, kind: 'payment', dentalChart: {} });
+            p.paidAmount = (Number(p.paidAmount) || 0) + amt;
+            p.debt = (Number(p.totalCost) || 0) - p.paidAmount;
+            triggerAlert('تم تسجيل دفعة ' + fmt(amt) + ' ج على ' + name + ' بتاريخ ' + dk.replace(/-/g, '/'));
+            saveAndSyncSystemData();
+            renderAccountsTables();
+            if (document.getElementById('todayBody')) renderToday();
+        }
+
         function renderAccountsTables() {
             const q = document.getElementById('accSearchInput').value.toLowerCase();
             const payContainer = document.getElementById('accPaymentsCardsContainer'); const debtContainer = document.getElementById('accDebtCardsContainer');
@@ -1558,20 +2975,20 @@
 
             patients.forEach(p => {
                 if(p.name.toLowerCase().includes(q)) {
-                    let lastDate = p.visits && p.visits.length > 0 ? p.visits[p.visits.length - 1].date : p.date;
-                    if(p.debt > 0) {
+                    let lastDate = getLastMedicalVisitDate(p);
+                    if(p.debt > 0 && !p.badDebt) {
                         sgDebt += p.debt; sgDocDebt += p.debt * 0.40;
-                        let debtHtml = `<div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-lg transition-all relative overflow-hidden group"><div class="absolute top-0 right-0 w-2 h-full bg-rose-500 group-hover:bg-rose-600 transition-colors"></div><div class="flex justify-between items-start mb-4 pr-3"><div><h3 class="text-xl font-black text-slate-800 mb-1 line-clamp-1" title="${p.name}">${p.name}</h3><p class="text-[11px] font-bold text-slate-400 bg-slate-50 px-2 py-1 rounded-md inline-block"><i class="fa-regular fa-clock ml-1"></i>آخر زيارة: ${lastDate.replace(/-/g, '/')}</p></div></div><div class="bg-rose-50 rounded-2xl p-4 mb-3 flex flex-col justify-center items-center text-center"><span class="text-xs font-bold text-rose-600 mb-1">إجمالي المطلوب من المريض</span><span class="text-3xl font-black text-rose-700">${fmt(p.debt)} ج</span></div><div class="bg-slate-50 rounded-2xl p-4 flex justify-between items-center border border-slate-100"><span class="text-xs font-bold text-slate-600"><i class="fa-solid fa-sack-dollar text-slate-400 ml-1"></i> حصة آجل (40%):</span><span class="text-xl font-black text-slate-800">${fmt((p.debt*0.4).toFixed(0))} ج</span></div></div>`;
+                        let debtHtml = `<div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-lg transition-all relative overflow-hidden group"><div class="absolute top-0 right-0 w-2 h-full bg-rose-500 group-hover:bg-rose-600 transition-colors"></div><div class="flex justify-between items-start mb-4 pr-3"><div><h3 class="text-xl font-black text-slate-800 mb-1 line-clamp-1" title="${p.name}">${p.name}</h3><p class="text-[11px] font-bold text-slate-400 bg-slate-50 px-2 py-1 rounded-md inline-block"><i class="fa-regular fa-clock ml-1"></i>آخر زيارة: ${lastDate.replace(/-/g, '/')}</p></div></div><div class="bg-rose-50 rounded-2xl p-4 mb-3 flex flex-col justify-center items-center text-center"><span class="text-xs font-bold text-rose-600 mb-1">إجمالي المطلوب من المريض</span><span class="text-3xl font-black text-rose-700">${fmt(p.debt)} ج</span></div><div class="bg-slate-50 rounded-2xl p-4 flex justify-between items-center border border-slate-100"><span class="text-xs font-bold text-slate-600"><i class="fa-solid fa-sack-dollar text-slate-400 ml-1"></i> حصة آجل (40%):</span><span class="text-xl font-black text-slate-800">${fmt((p.debt*0.4).toFixed(0))} ج</span></div><div class="mt-3 bg-white border border-slate-200 rounded-2xl p-3"><p class="text-[11px] font-black text-slate-600 mb-2"><i class="fa-solid fa-hand-holding-dollar text-emerald-600 ml-1"></i> دفع من اللي عليه</p><div class="flex gap-2 items-center"><input type="number" inputmode="decimal" min="0" step="any" value="${p.debt}" class="input-styled text-center font-black flex-1 py-2"><button onclick="payFromDebts(this)" data-name="${p.name}" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl font-black text-xs shrink-0">دفع</button></div><p class="text-[10px] font-bold text-slate-400 mt-1.5">بيتسجل بتاريخ النهارده، والمبلغ كله أو جزء منه</p></div><button onclick="toggleBadDebtByName(this.dataset.name)" data-name="${p.name}" class="mt-3 w-full bg-slate-100 hover:bg-slate-200 text-slate-600 py-2.5 rounded-xl font-black text-xs transition flex items-center justify-center gap-2"><i class="fa-solid fa-hourglass-half"></i> ميؤوس منه</button></div>`;
                         aggregatedDebtCards.push({ dateObj: new Date(lastDate), html: debtHtml });
                     }
-                    sTot+=p.totalCost; sPaid+=p.paidAmount; sDebt+=p.debt; let docPaid = p.paidAmount * 0.40; sDocPaid += docPaid;
+                    sTot+=p.totalCost; sPaid+=p.paidAmount; sDebt+=p.debt; let docPaid = 0; (p.visits || []).forEach(function (v) { docPaid += doctorShareOf(v); }); sDocPaid += docPaid;
                     let visitCount = p.visits ? p.visits.length : 1; let lastProc = p.visits && p.visits.length>0 ? p.visits[p.visits.length-1].proc : p.proc;
                     let procText = visitCount > 1 ? `آخر إجراء: ${lastProc} (${visitCount} زيارات)` : lastProc;
                     let currentDebtDisplaySmall = '';
                     if (p.debt > 0) currentDebtDisplaySmall = `<p class="font-black text-sm text-rose-600">${fmt(p.debt)} ج</p>`;
                     else if (p.debt < 0) currentDebtDisplaySmall = `<p class="font-black text-sm text-green-600">+${fmt(Math.abs(p.debt))}</p>`;
                     else currentDebtDisplaySmall = `<p class="font-black text-sm text-slate-400">خالص</p>`;
-                    let payHtml = `<div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-lg transition-all relative"><div class="flex justify-between items-center mb-3 border-b border-slate-50 pb-3"><span class="font-black text-lg text-slate-800 line-clamp-1" title="${p.name}">${p.name}</span><span class="text-[10px] font-bold text-slate-500 bg-slate-50 px-2 py-1 rounded-md">${lastDate.replace(/-/g, '/')}</span></div><div class="mb-4 text-center"><span class="inline-block bg-emerald-50 text-emerald-600 text-[11px] font-bold px-3 py-1.5 rounded-lg max-w-full truncate" title="${procText}">${procText}</span></div><div class="flex justify-between items-center bg-slate-50 rounded-2xl p-3 mb-4"><div class="text-center w-1/3 border-l border-slate-200"><p class="text-[10px] font-bold text-slate-400 mb-1">إجمالي التكلفة</p><p class="font-black text-sm text-slate-700">${fmt(p.totalCost)}</p></div><div class="text-center w-1/3 border-l border-slate-200"><p class="text-[10px] font-bold text-slate-400 mb-1">المدفوع كلياً</p><p class="font-black text-sm text-green-600">${fmt(p.paidAmount)}</p></div><div class="text-center w-1/3"><p class="text-[10px] font-bold text-slate-400 mb-1">الرصيد</p>${currentDebtDisplaySmall}</div></div><div class="bg-emerald-600 rounded-2xl p-3.5 flex justify-between items-center text-white shadow-md"><span class="text-xs font-bold text-emerald-100">إجمالي حصة كاش (40%)</span><span class="font-black text-xl">${fmt(docPaid.toFixed(0))} ج</span></div></div>`;
+                    let payHtml = `<div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-lg transition-all relative"><div class="flex justify-between items-center mb-3 border-b border-slate-50 pb-3"><span class="font-black text-lg text-slate-800 line-clamp-1" title="${p.name}">${p.name}</span><span class="text-[10px] font-bold text-slate-500 bg-slate-50 px-2 py-1 rounded-md">${lastDate.replace(/-/g, '/')}</span></div><div class="mb-4 text-center"><span class="inline-block bg-emerald-50 text-emerald-600 text-[11px] font-bold px-3 py-1.5 rounded-lg max-w-full truncate" title="${procText}">${procText}</span></div><div class="flex justify-between items-center bg-slate-50 rounded-2xl p-3 mb-4"><div class="text-center w-1/3 border-l border-slate-200"><p class="text-[10px] font-bold text-slate-400 mb-1">إجمالي التكلفة</p><p class="font-black text-sm text-slate-700">${fmt(p.totalCost)}</p></div><div class="text-center w-1/3 border-l border-slate-200"><p class="text-[10px] font-bold text-slate-400 mb-1">المدفوع كلياً</p><p class="font-black text-sm text-green-600">${fmt(p.paidAmount)}</p></div><div class="text-center w-1/3"><p class="text-[10px] font-bold text-slate-400 mb-1">الرصيد</p>${currentDebtDisplaySmall}</div></div><div class="bg-emerald-600 rounded-2xl p-3.5 flex justify-between items-center text-white shadow-md"><span class="text-xs font-bold text-emerald-100">حصة الكاش للطبيب</span><span class="font-black text-xl">${fmt(docPaid.toFixed(0))} ج</span></div></div>`;
                     aggregatedCards.push({ dateObj: new Date(lastDate), html: payHtml });
                 }
             });
@@ -1609,10 +3026,14 @@
             let grandTotal = 0; 
             let monthTotal = 0;
             
+            let shownCount = 0;
             for (let index = purchases.length - 1; index >= 0; index--) {
                 const p = purchases[index];
-                grandTotal += p.total; 
-                if (p.date && p.date.startsWith(selectedMonth)) monthTotal += p.total;
+                grandTotal += p.total;
+                const inMonth = !selectedMonth || (p.date && p.date.startsWith(selectedMonth));
+                if (inMonth) monthTotal += p.total;
+                if (!inMonth) continue;
+                shownCount++;
                 tbody.innerHTML += `
                     <tr>
                         <td class="text-slate-500">${p.date.replace(/-/g, '/')}</td>
@@ -1628,6 +3049,7 @@
                     </tr>`; 
             }
             
+            if (shownCount === 0) tbody.innerHTML = '<tr><td colspan="6" class="text-center text-slate-400 font-bold py-8">مفيش مشتريات مسجلة في الشهر ده.</td></tr>';
             document.getElementById('purGrandTotal').innerText = fmt(grandTotal) + ' ج';
             document.getElementById('monthlyPurTotal').innerText = fmt(monthTotal) + ' ج';
         }
@@ -1678,12 +3100,35 @@
                     appointments = invSnap.data().appointmentsList || [];
                 }
                 renderTable(); renderAllAccounts(); renderPurchases(); renderShortages(); renderAppointments();
-                showTab('add-patient', document.querySelectorAll('.mobile-nav-btn')[0]);
+                showTab('add-patient', document.querySelector('.mobile-nav-btn[onclick*="add-patient"]'));
+                lastCommittedSnapshot = currentStateSnapshot();
             } catch(e) { console.error(e); triggerAlert("حدث خطأ في جلب بيانات السيرفر", "error"); }
+            attachRealtimeListeners();
         }
         
         renderDentalChartUI();
 
+    </script>
+    <div id="reportSheet" class="hidden fixed inset-0 z-[300]">
+        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onclick="closeReportSheet()"></div>
+        <div class="absolute inset-0 md:left-auto md:right-0 md:w-[540px] bg-white shadow-2xl flex flex-col">
+            <div class="flex items-start justify-between gap-4 p-6 border-b border-slate-100">
+                <div>
+                    <h3 id="reportSheetTitle" class="font-black text-slate-800 text-xl"></h3>
+                    <p id="reportSheetNote" class="text-[11px] font-bold text-slate-400 mt-1"></p>
+                </div>
+                <button onclick="closeReportSheet()" class="text-slate-400 hover:text-rose-500 bg-slate-50 hover:bg-rose-50 w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="reportSheetBody" class="p-6 overflow-y-auto flex-1"></div>
+        </div>
+    </div>
+
+    <script>
+      if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+        });
+      }
     </script>
 </body>
 </html>
